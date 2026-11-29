@@ -571,13 +571,23 @@ def detect_changes(old_state, new_state, region_slug=""):
             lines = [f"📅 NEW DATE OPENED: {format_date(dc)}"]
             for vcode, vinfo in venues_on_date.items():
                 url = cinema_url(vcode, vinfo["name"], dc, region_slug)
-                lines.append(f"   📍 {vinfo['name']} ({len(vinfo['shows'])} show(s))")
-                # List up to 3 showtimes per venue
-                for show in vinfo["shows"][:3]:
+                # Deduplicate showtimes by (time, screen_attr) — BMS returns
+                # one entry per category (3D PLATINUM, 3D GOLD, etc.) but
+                # they're all the same showtime. Show each unique showtime once.
+                seen_slots = set()
+                unique_shows = []
+                for show in vinfo["shows"]:
+                    slot_key = (show["time"], show.get("screen_attr", ""))
+                    if slot_key not in seen_slots:
+                        seen_slots.add(slot_key)
+                        unique_shows.append(show)
+                lines.append(f"   📍 {vinfo['name']} ({len(unique_shows)} showtime(s))")
+                # List up to 4 unique showtimes per venue
+                for show in unique_shows[:4]:
                     screen = f" · {show['screen_attr']}" if show.get("screen_attr") else ""
                     lines.append(f"      {show['time']}{screen}")
-                if len(vinfo["shows"]) > 3:
-                    lines.append(f"      ...and {len(vinfo['shows']) - 3} more")
+                if len(unique_shows) > 4:
+                    lines.append(f"      ...and {len(unique_shows) - 4} more")
                 if url:
                     lines.append(f"      👉 {url}")
             changes.append("\n".join(lines))
@@ -589,6 +599,20 @@ def detect_changes(old_state, new_state, region_slug=""):
                 f"📅 NEW DATE OPENED: {format_date(dc)}\n"
                 f"   👉 {deep_link}"
             )
+
+    # Track which dates were just opened — we'll suppress NEW SHOW alerts
+    # for shows on these dates (they're already covered by NEW DATE alerts)
+    newly_opened_dates = set()
+    old_dates = old_state.get("dates", {})
+    new_dates = new_state.get("dates", {})
+    for dc, status in new_dates.items():
+        old_status = old_dates.get(dc)
+        is_newly_open = (
+            (old_status == "NOT_OPEN" and status in ("BOOKABLE", "AVAILABLE"))
+            or (old_status is None and status in ("BOOKABLE", "AVAILABLE"))
+        )
+        if is_newly_open:
+            newly_opened_dates.add(dc)
 
     # ── Venue-level changes (theatre unblocked) ──
     if "venues" in old_state:
@@ -622,16 +646,34 @@ def detect_changes(old_state, new_state, region_slug=""):
             )
 
     # ── Show-level changes ──
+    # IMPORTANT: Skip NEW SHOW alerts for shows on newly-opened dates —
+    # those shows are already listed in the NEW DATE OPENED alert above,
+    # so alerting on them again would be redundant noise.
     old_shows = old_state.get("shows", {})
     for key in set(new_shows) - set(old_shows):
         s = new_shows[key]
+        # Skip if this show is on a newly-opened date (already covered by
+        # the NEW DATE OPENED alert)
+        if s["date"] in newly_opened_dates:
+            continue
         url = cinema_url(s.get("venue_code", ""), s["venue"], s["date"], region_slug)
         screen = f" · {s['screen_attr']}" if s.get("screen_attr") else ""
         url_line = f"\n   👉 {url}" if url else ""
-        changes.append(
-            f"🆕 NEW SHOW: {s['venue']} · {format_date(s['date'])}, {s['time']}{screen} "
-            f"— {s['cat']} Rs.{s['price']}{url_line}".rstrip()
-        )
+        # If the new show is AVAILABLE (not SOLD OUT), treat as high-urgency
+        # "seats unblocked" alert instead of plain "new show" alert.
+        if s["status"] != "0":
+            lbl, ico = AVAIL_STATUS_MAP.get(
+                s["status"], ("UNKNOWN", "⚪"))
+            changes.append(
+                f"🎟️ NEW SHOW + SEATS AVAILABLE: {s['venue']} · {format_date(s['date'])}, "
+                f"{s['time']}{screen} — {s['cat']} Rs.{s['price']} ({lbl}){url_line}".rstrip()
+            )
+        else:
+            changes.append(
+                f"🆕 NEW SHOW: {s['venue']} · {format_date(s['date'])}, {s['time']}{screen} "
+                f"— {s['cat']} Rs.{s['price']}{url_line}".rstrip()
+            )
+    # Detect status changes on existing shows — particularly SOLD OUT → available
     for key, new_s in new_shows.items():
         old_s = old_shows.get(key)
         if old_s and old_s["status"] == "0" and new_s["status"] != "0":
@@ -883,15 +925,16 @@ def send_alert(movie_info, changes, shows, is_baseline=False):
         return
 
     # Normal alert with changes — sort so THEATRE UNBLOCKED and NEW DATE
-    # appear first (most urgent for "ASAP book it"), then NEW SHOW, then
-    # BACK IN STOCK.
+    # appear first (most urgent for "ASAP book it"), then seat-related
+    # alerts (BACK IN STOCK, NEW SHOW + SEATS), then plain NEW SHOW.
     priority_order = [
         "🔓 THEATRE UNBLOCKED",
         "📅 NEW DATE OPENED",
-        "🆕 NEW SHOW",
+        "🎟️ NEW SHOW + SEATS AVAILABLE",
         "🟢 BACK IN STOCK",
         "🟠 BACK IN STOCK",
         "🟡 BACK IN STOCK",
+        "🆕 NEW SHOW",
     ]
     def change_priority(c):
         for i, prefix in enumerate(priority_order):
@@ -900,10 +943,21 @@ def send_alert(movie_info, changes, shows, is_baseline=False):
         return len(priority_order)
     sorted_changes = sorted(changes, key=change_priority)
 
-    # Detect if this is a high-urgency alert (theatre unblocked or new date)
-    # These get a LOUD notification sound on your phone.
+    # Detect if this is a high-urgency alert. These get a LOUD notification
+    # sound on your phone + Pushover EMERGENCY priority (repeats every 2 min
+    # until acknowledged, bypasses DND).
+    # High urgency = any seat-unblock event:
+    #   - Theatre unblocked (tickets back in stock for a venue)
+    #   - New date opened (booking opened for a date)
+    #   - New show + seats available (brand new show with seats)
+    #   - Back in stock (sold-out show became available)
     high_urgency = any(
-        c.startswith("🔓 THEATRE UNBLOCKED") or c.startswith("📅 NEW DATE OPENED")
+        c.startswith(("🔓 THEATRE UNBLOCKED",
+                     "📅 NEW DATE OPENED",
+                     "🎟️ NEW SHOW + SEATS AVAILABLE",
+                     "🟢 BACK IN STOCK",
+                     "🟠 BACK IN STOCK",
+                     "🟡 BACK IN STOCK"))
         for c in changes
     )
     urgency_banner = "🚨 *BOOK NOW!*" if high_urgency else "⚡"
@@ -916,13 +970,29 @@ def send_alert(movie_info, changes, shows, is_baseline=False):
     lang = movie_info.get("language", "").strip()
     lang_suffix = f" ({lang})" if lang else ""
 
+    # Build a 1-line summary of what triggered this alert — counts each
+    # change type so you can immediately see what happened.
+    summary_parts = []
+    counts = {
+        "🔓 Theatre unblocked": sum(1 for c in changes if c.startswith("🔓 THEATRE UNBLOCKED")),
+        "📅 New date": sum(1 for c in changes if c.startswith("📅 NEW DATE OPENED")),
+        "🎟️ New show + seats": sum(1 for c in changes if c.startswith("🎟️ NEW SHOW + SEATS")),
+        "🟢 Back in stock": sum(1 for c in changes if c.startswith(("🟢 BACK", "🟠 BACK", "🟡 BACK"))),
+        "🆕 New show": sum(1 for c in changes if c.startswith("🆕 NEW SHOW")),
+    }
+    for label_text, count in counts.items():
+        if count > 0:
+            summary_parts.append(f"{count}× {label_text}")
+    summary_line = " · ".join(summary_parts) if summary_parts else f"{len(changes)} change(s)"
+
     # Format changes — each change is now a multi-line block with venue
     # details + direct cinema booking URLs. Join with blank line separator.
     change_block = "\n\n".join(sorted_changes)
 
     # Telegram message (supports Markdown, up to 4096 chars)
     tg_text = (
-        f"{urgency_banner} {label_prefix}*{movie_name}*{lang_suffix} — {len(changes)} change(s)!\n\n"
+        f"{urgency_banner} {label_prefix}*{movie_name}*{lang_suffix}\n"
+        f"{summary_line}\n\n"
         f"{change_block}\n\n"
         f"🎟️ *All theatres (master link):*\n{deep_link}\n\n"
         f"🕒 Checked: {now_str}"
@@ -937,7 +1007,7 @@ def send_alert(movie_info, changes, shows, is_baseline=False):
     # Pushover: dedicated push to phone + smartwatch
     # Pushover has a 1024 char limit per message, so we create a shorter
     # version that lists just the change headlines + first URL per change.
-    pushover_title = f"{label_prefix}{movie_name} — {len(changes)} change(s)"
+    pushover_title = f"{label_prefix}{movie_name} — {summary_line}"
     # Extract just the first line of each change (the headline) + any URL
     short_lines = []
     for c in sorted_changes:
@@ -950,7 +1020,8 @@ def send_alert(movie_info, changes, shows, is_baseline=False):
             short_lines.append(first_line)
     pushover_short = "\n\n".join(short_lines)
     pushover_text = (
-        f"{urgency_banner} {label_prefix}{movie_name}{lang_suffix} — {len(changes)} change(s)!\n\n"
+        f"{urgency_banner} {label_prefix}{movie_name}{lang_suffix}\n"
+        f"{summary_line}\n\n"
         f"{pushover_short}\n\n"
         f"All theatres: {deep_link}\n\n"
         f"Checked: {now_str}"
