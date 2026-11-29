@@ -9,27 +9,16 @@
       "price": "295.00",
       "status": "0",
       "screen_attr": "PCX Screen"
-    },
-    "PRHN|259431|20261220|GOLD": {
-      "venue": "Prasads Multiplex: Hyderabad",
-      "venue_code": "PRHN",
-      "time": "11:05 AM",
-      "date": "20261220",
-      "cat": "GOLD",
-      "price": "295.00",
-      "status": "1",
-      "screen_attr": "PCX Screen"
     }
   },
   "dates": {
-    "20261216": "BOOKABLE",
-    "20261220": "AVAILABLE"
+    "20261216": "BOOKABLE"
   },
   "venues": {
     "PRHN": {
       "name": "Prasads Multiplex: Hyderabad",
-      "show_count": 2,
-      "has_available": true
+      "show_count": 1,
+      "has_available": false
     }
   }
 }
