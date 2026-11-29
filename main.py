@@ -539,6 +539,7 @@ def detect_changes(old_state, new_state, region_slug=""):
     """
     changes = []
     new_shows = new_state.get("shows", {})
+    deep_link = booking_deep_link(CONFIG["url"])  # for fallback messages
 
     # ── Date-level changes ──
     # When a new date opens, look up which venues have shows on that date
@@ -581,7 +582,13 @@ def detect_changes(old_state, new_state, region_slug=""):
                     lines.append(f"      👉 {url}")
             changes.append("\n".join(lines))
         else:
-            changes.append(f"📅 NEW DATE OPENED: {format_date(dc)}")
+            # This shouldn't happen with the filtered-date tracking fix,
+            # but as a fallback, include the master link so the user can
+            # check the movie page directly.
+            changes.append(
+                f"📅 NEW DATE OPENED: {format_date(dc)}\n"
+                f"   👉 {deep_link}"
+            )
 
     # ── Venue-level changes (theatre unblocked) ──
     if "venues" in old_state:
@@ -1074,7 +1081,16 @@ def main():
         print(f"  Filter groups active: {filter_groups}")
     print(f"  {len(filtered)} showtime(s) after filters")
 
-    new_state = build_state(filtered, all_dates)
+    # Only track dates that have at least one filtered show.
+    # This ensures "NEW DATE OPENED" alerts only fire when there are
+    # actual shows at your monitored theatres on that date — and the
+    # alert will always include venue info + showtimes + direct links.
+    # Dates with shows only at non-monitored theatres are ignored.
+    filtered_date_codes = set(s.date_code for s in filtered)
+    tracked_dates = [d for d in all_dates if d.date_code in filtered_date_codes]
+    print(f"  {len(tracked_dates)} date(s) with monitored shows (out of {len(all_dates)} total dates)")
+
+    new_state = build_state(filtered, tracked_dates)
     old_state = load_state()
     is_baseline = not old_state
     changes = [] if is_baseline else detect_changes(old_state, new_state, region_slug)
