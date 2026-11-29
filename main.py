@@ -152,6 +152,41 @@ def booking_deep_link(url):
     parsed = urlparse(url)
     return f"{parsed.scheme}://{parsed.netloc}{parsed.path.split('/buytickets')[0] + '/buytickets/' + parse_bms_url(url)['event_code']}"
 
+def slugify(name):
+    """Convert a venue name to a URL-safe slug.
+    e.g. 'AMB Cinemas: Gachibowli' → 'amb-cinemas-gachibowli'
+         'Prasads Multiplex: Hyderabad' → 'prasads-multiplex-hyderabad'
+    """
+    slug = (name or "").lower()
+    slug = re.sub(r'[^a-z0-9]+', '-', slug)
+    slug = slug.strip('-')
+    return slug or "cinema"
+
+def format_date(date_code):
+    """Convert YYYYMMDD to '21 Dec 2026' format for human-readable display."""
+    if not date_code or len(date_code) != 8:
+        return date_code or "Unknown date"
+    try:
+        dt = datetime.strptime(date_code, "%Y%m%d")
+        return dt.strftime("%d %b %Y")
+    except ValueError:
+        return date_code
+
+def cinema_url(venue_code, venue_name, date_code, region_slug):
+    """Generate a direct BMS cinema booking URL for a specific venue + date.
+    Format: https://in.bookmyshow.com/cinemas/<region_slug>/<cinema_slug>/buytickets/<venue_code>/<date_code>
+
+    Example: https://in.bookmyshow.com/cinemas/hyderabad/amb-cinemas-gachibowli/buytickets/AMBH/20261221
+
+    This takes the user directly to the seat-selection page for that
+    specific cinema on that specific date — saves several taps vs the
+    master movie URL.
+    """
+    if not venue_code or not date_code:
+        return None
+    cinema_slug = slugify(venue_name)
+    return f"https://in.bookmyshow.com/cinemas/{region_slug}/{cinema_slug}/buytickets/{venue_code}/{date_code}"
+
 # ──────────────────────────────────────────────────────────────────────
 # BMS API
 # ──────────────────────────────────────────────────────────────────────
@@ -465,16 +500,19 @@ def build_state(shows, dates):
     show_state = {}
     venue_state = {}  # Per-venue aggregate, used for "theatre unblocked" alerts
     for s in shows:
-        # Show-level state (existing)
+        # Show-level state (existing) — now includes venue_code + screen_attr
+        # so we can generate per-venue cinema URLs in detect_changes().
         for c in s.categories:
             key = f"{s.venue_code}|{s.session_id}|{s.date_code}|{c.name}"
             show_state[key] = {
                 "venue": s.venue_name,
+                "venue_code": s.venue_code,
                 "time": s.time,
                 "date": s.date_code,
                 "cat": c.name,
                 "price": c.price,
                 "status": c.status,
+                "screen_attr": s.screen_attr,
             }
         # Venue-level aggregate (new)
         if s.venue_code not in venue_state:
@@ -490,59 +528,114 @@ def build_state(shows, dates):
     date_state = {d.date_code: d.status for d in dates}
     return {"shows": show_state, "dates": date_state, "venues": venue_state}
 
-def detect_changes(old_state, new_state):
+def detect_changes(old_state, new_state, region_slug=""):
+    """Detect changes between old and new state.
+
+    Returns a list of change strings. Each change string may be multi-line
+    (with venue details + direct cinema booking URLs) for richer alerts.
+
+    region_slug is used to generate per-venue cinema URLs like:
+    https://in.bookmyshow.com/cinemas/hyderabad/amb-cinemas-gachibowli/buytickets/AMBH/20261221
+    """
     changes = []
+    new_shows = new_state.get("shows", {})
+
     # ── Date-level changes ──
+    # When a new date opens, look up which venues have shows on that date
+    # and include their names + showtimes + direct booking links.
     old_dates = old_state.get("dates", {})
     new_dates = new_state.get("dates", {})
     for dc, status in new_dates.items():
         old_status = old_dates.get(dc)
-        if (old_status == "NOT_OPEN"
-                and status in ("BOOKABLE", "AVAILABLE")):
-            changes.append(f"📅 NEW DATE OPENED: {dc}")
-        elif old_status is None and status in ("BOOKABLE", "AVAILABLE"):
-            # Brand-new date that wasn't in the previous snapshot at all
-            changes.append(f"📅 NEW DATE OPENED: {dc}")
+        is_newly_open = (
+            (old_status == "NOT_OPEN" and status in ("BOOKABLE", "AVAILABLE"))
+            or (old_status is None and status in ("BOOKABLE", "AVAILABLE"))
+        )
+        if not is_newly_open:
+            continue
+
+        # Look up venues with shows on this date
+        venues_on_date = {}
+        for show in new_shows.values():
+            if show["date"] == dc:
+                vcode = show["venue_code"]
+                if vcode not in venues_on_date:
+                    venues_on_date[vcode] = {
+                        "name": show["venue"],
+                        "shows": [],
+                    }
+                venues_on_date[vcode]["shows"].append(show)
+
+        if venues_on_date:
+            lines = [f"📅 NEW DATE OPENED: {format_date(dc)}"]
+            for vcode, vinfo in venues_on_date.items():
+                url = cinema_url(vcode, vinfo["name"], dc, region_slug)
+                lines.append(f"   📍 {vinfo['name']} ({len(vinfo['shows'])} show(s))")
+                # List up to 3 showtimes per venue
+                for show in vinfo["shows"][:3]:
+                    screen = f" · {show['screen_attr']}" if show.get("screen_attr") else ""
+                    lines.append(f"      {show['time']}{screen}")
+                if len(vinfo["shows"]) > 3:
+                    lines.append(f"      ...and {len(vinfo['shows']) - 3} more")
+                if url:
+                    lines.append(f"      👉 {url}")
+            changes.append("\n".join(lines))
+        else:
+            changes.append(f"📅 NEW DATE OPENED: {format_date(dc)}")
 
     # ── Venue-level changes (theatre unblocked) ──
-    # Only detect if old_state already has venue tracking (avoids false
-    # alerts on the first run after deploying this update).
     if "venues" in old_state:
         old_venues = old_state.get("venues", {})
         new_venues = new_state.get("venues", {})
         for vcode, vinfo in new_venues.items():
             old_v = old_venues.get(vcode)
-            if old_v is None:
-                # Venue wasn't in previous snapshot at all
-                if vinfo["has_available"]:
-                    changes.append(
-                        f"🔓 THEATRE UNBLOCKED: {vinfo['name']} — "
-                        f"now selling tickets ({vinfo['show_count']} show(s))"
-                    )
-            elif not old_v["has_available"] and vinfo["has_available"]:
-                # Venue had shows but all SOLD OUT, now has available
-                changes.append(
-                    f"🔓 THEATRE UNBLOCKED: {vinfo['name']} — "
-                    f"tickets back in stock"
-                )
+            is_unblocked = (
+                (old_v is None and vinfo["has_available"])
+                or (old_v and not old_v["has_available"] and vinfo["has_available"])
+            )
+            if not is_unblocked:
+                continue
+            # Find a date_code for this venue to use in the URL
+            venue_shows = [s for s in new_shows.values() if s["venue_code"] == vcode]
+            date_for_url = venue_shows[0]["date"] if venue_shows else None
+            url = cinema_url(vcode, vinfo["name"], date_for_url, region_slug) if date_for_url else None
+            # List up to 3 showtimes
+            show_lines = []
+            for show in venue_shows[:3]:
+                screen = f" · {show['screen_attr']}" if show.get("screen_attr") else ""
+                show_lines.append(f"   {show['time']}{screen} · {format_date(show['date'])}")
+            if len(venue_shows) > 3:
+                show_lines.append(f"   ...and {len(venue_shows) - 3} more")
+            url_line = f"\n   👉 {url}" if url else ""
+            shows_block = "\n".join(show_lines) + "\n" if show_lines else ""
+            changes.append(
+                f"🔓 THEATRE UNBLOCKED: {vinfo['name']} — "
+                f"now selling tickets ({vinfo['show_count']} show(s))\n"
+                f"{shows_block}{url_line}".rstrip()
+            )
 
     # ── Show-level changes ──
     old_shows = old_state.get("shows", {})
-    new_shows = new_state.get("shows", {})
     for key in set(new_shows) - set(old_shows):
         s = new_shows[key]
+        url = cinema_url(s.get("venue_code", ""), s["venue"], s["date"], region_slug)
+        screen = f" · {s['screen_attr']}" if s.get("screen_attr") else ""
+        url_line = f"\n   👉 {url}" if url else ""
         changes.append(
-            f"🆕 NEW SHOW: {s['venue']} {s['time']} [{s['date']}] "
-            f"— {s['cat']} Rs.{s['price']}"
+            f"🆕 NEW SHOW: {s['venue']} · {format_date(s['date'])}, {s['time']}{screen} "
+            f"— {s['cat']} Rs.{s['price']}{url_line}".rstrip()
         )
     for key, new_s in new_shows.items():
         old_s = old_shows.get(key)
         if old_s and old_s["status"] == "0" and new_s["status"] != "0":
             lbl, ico = AVAIL_STATUS_MAP.get(
                 new_s["status"], ("UNKNOWN", "⚪"))
+            url = cinema_url(new_s.get("venue_code", ""), new_s["venue"], new_s["date"], region_slug)
+            screen = f" · {new_s['screen_attr']}" if new_s.get("screen_attr") else ""
+            url_line = f"\n   👉 {url}" if url else ""
             changes.append(
-                f"{ico} BACK IN STOCK: {new_s['venue']} {new_s['time']} "
-                f"[{new_s['date']}] — {new_s['cat']} -> {lbl}"
+                f"{ico} BACK IN STOCK: {new_s['venue']} · {format_date(new_s['date'])}, "
+                f"{new_s['time']}{screen} — {new_s['cat']} → {lbl}{url_line}".rstrip()
             )
     return changes
 
@@ -799,7 +892,6 @@ def send_alert(movie_info, changes, shows, is_baseline=False):
                 return i
         return len(priority_order)
     sorted_changes = sorted(changes, key=change_priority)
-    change_lines = "\n".join(f"• {c}" for c in sorted_changes)
 
     # Detect if this is a high-urgency alert (theatre unblocked or new date)
     # These get a LOUD notification sound on your phone.
@@ -813,28 +905,52 @@ def send_alert(movie_info, changes, shows, is_baseline=False):
     label = CONFIG.get("movie_label", "").strip()
     label_prefix = f"[{label}] " if label else ""
 
+    # Include movie language in the header if available
+    lang = movie_info.get("language", "").strip()
+    lang_suffix = f" ({lang})" if lang else ""
+
+    # Format changes — each change is now a multi-line block with venue
+    # details + direct cinema booking URLs. Join with blank line separator.
+    change_block = "\n\n".join(sorted_changes)
+
+    # Telegram message (supports Markdown, up to 4096 chars)
     tg_text = (
-        f"{urgency_banner} {label_prefix}*{movie_name}* — {len(changes)} change(s)!\n\n"
-        f"⚡ *Changes:*\n{change_lines}\n\n"
-        f"👉 *TAP TO BOOK NOW:*\n{deep_link}\n\n"
+        f"{urgency_banner} {label_prefix}*{movie_name}*{lang_suffix} — {len(changes)} change(s)!\n\n"
+        f"{change_block}\n\n"
+        f"🎟️ *All theatres (master link):*\n{deep_link}\n\n"
         f"🕒 Checked: {now_str}"
     )
+    # Truncate if exceeds Telegram's 4096 char limit
+    if len(tg_text) > 4000:
+        tg_text = tg_text[:3950] + "\n\n...[truncated]...\n\n" + f"🕒 Checked: {now_str}"
     # HIGH urgency → with sound (wake you up, get your attention)
     # LOW urgency → silent (you'll see it when you check your phone)
     send_telegram(tg_text, silent=not high_urgency)
 
     # Pushover: dedicated push to phone + smartwatch
-    # HIGH urgency → EMERGENCY priority (vibrates watch, repeats every 2 min
-    #   until acknowledged, bypasses DND)
-    # LOW urgency → normal priority (single notification, no repeat)
+    # Pushover has a 1024 char limit per message, so we create a shorter
+    # version that lists just the change headlines + first URL per change.
     pushover_title = f"{label_prefix}{movie_name} — {len(changes)} change(s)"
-    # Plain-text version of the alert (Pushover doesn't support Markdown)
+    # Extract just the first line of each change (the headline) + any URL
+    short_lines = []
+    for c in sorted_changes:
+        first_line = c.split("\n")[0]
+        # Also grab the first URL from the change (if any)
+        url_match = re.search(r'(https://in\.bookmyshow\.com/cinemas/\S+)', c)
+        if url_match:
+            short_lines.append(f"{first_line}\n  {url_match.group(1)}")
+        else:
+            short_lines.append(first_line)
+    pushover_short = "\n\n".join(short_lines)
     pushover_text = (
-        f"{urgency_banner} {label_prefix}{movie_name} — {len(changes)} change(s)!\n\n"
-        f"Changes:\n{change_lines}\n\n"
-        f"Book now: {deep_link}\n\n"
+        f"{urgency_banner} {label_prefix}{movie_name}{lang_suffix} — {len(changes)} change(s)!\n\n"
+        f"{pushover_short}\n\n"
+        f"All theatres: {deep_link}\n\n"
         f"Checked: {now_str}"
     )
+    # Truncate to Pushover's 1024 char limit
+    if len(pushover_text) > 1000:
+        pushover_text = pushover_text[:950] + "\n\n...[truncated]...\n\nChecked: " + now_str
     if high_urgency:
         send_pushover(pushover_text, priority=2, title=pushover_title)
     else:
@@ -853,7 +969,10 @@ def _notify_bms_unreachable(movie_info):
     is blocking, so they know it's not a setup problem.
 
     Sent silently (no sound) — this is informational, not actionable
-    at 3am. You'll see it when you check your phone."""
+    at 3am. You'll see it when you check your phone.
+
+    Sends via Telegram (silent) AND Pushover (low priority, no repeat)
+    so you get the warning on all configured channels."""
     now_str = datetime.now().strftime("%d %b %Y, %I:%M %p")
     deep_link = booking_deep_link(CONFIG["url"])
     tg_text = (
@@ -870,6 +989,20 @@ def _notify_bms_unreachable(movie_info):
         f"👉 Movie page: {deep_link}"
     )
     send_telegram(tg_text, silent=True)
+
+    # Also notify via Pushover (low priority — no repeat, no DND bypass)
+    # so you get the warning on your smartwatch too.
+    pushover_text = (
+        f"⚠️ BMS Notifier can't reach BookMyShow\n\n"
+        f"Tried to monitor: {movie_info.get('name', 'Avengers: Doomsday')}\n"
+        f"Attempted at: {now_str}\n\n"
+        f"Bot is alive but BMS API returned an error (likely HTTP 403). "
+        f"Will retry every 5 min.\n\n"
+        f"Movie page: {deep_link}"
+    )
+    label = CONFIG.get("movie_label", "").strip()
+    title = f"[{label}] BMS unreachable" if label else "BMS unreachable"
+    send_pushover(pushover_text, priority=-1, title=title)  # -1 = low priority (quiet)
 
 def main():
     now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -944,7 +1077,7 @@ def main():
     new_state = build_state(filtered, all_dates)
     old_state = load_state()
     is_baseline = not old_state
-    changes = [] if is_baseline else detect_changes(old_state, new_state)
+    changes = [] if is_baseline else detect_changes(old_state, new_state, region_slug)
     save_state(new_state)
 
     if is_baseline:
