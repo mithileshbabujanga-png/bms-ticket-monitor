@@ -1,3 +1,265 @@
+New Chat
+do you have access to my project
+https://github.com/mithileshbabujanga-png/bms-ticket-monitor/blob/main/main.py
+
+I have recently implemented a fix from then alerts are getting more even though there is no new show added or no changes
+
+couple of alerts for your reference which im getting in my telegram bot
+[29-11-2026 17:05] Avengers Doomsday Notifier: 🚨 BOOK NOW! Avengers Avengers: Doomsday (English  •  MS-Infinity Vsn 3d)
+2× 📅 New date
+
+📅 NEW DATE OPENED: 18 Dec 2026
+   📍 Prasads Multiplex: Hyderabad (1 showtime(s))
+      08:00 AM · Infinity Vision 3D/PCX Screen
+      👉 https://in.bookmyshow.com/cinemas/hyderabad/prasads-multiplex-hyderabad/buytickets/PRHN/20261218
+   📍 ALLU Cinemas: Kokapet (2 showtime(s))
+      10:00 AM · LASER 4K ATMOS
+      11:00 PM · LASER 4K ATMOS
+      👉 https://in.bookmyshow.com/cinemas/hyderabad/allu-cinemas-kokapet/buytickets/ALUC/20261218
+
+📅 NEW DATE OPENED: 21 Dec 2026
+   📍 Prasads Multiplex: Hyderabad (1 showtime(s))
+      08:00 AM · Infinity Vision 3D/PCX Screen
+      👉 https://in.bookmyshow.com/cinemas/hyderabad/prasads-multiplex-hyderabad/buytickets/PRHN/20261221
+   📍 ALLU Cinemas: Kokapet (1 showtime(s))
+      10:00 AM · LASER 4K ATMOS
+      👉 https://in.bookmyshow.com/cinemas/hyderabad/allu-cinemas-kokapet/buytickets/ALUC/20261221
+
+🎟️ All theatres (master link):
+https://in.bookmyshow.com/movies/hyderabad/avengers-doomsday/buytickets/ET00526306
+
+🕒 Checked: 29 Nov 2026, 11:35 AM
+[29-11-2026 17:06] Avengers Doomsday Notifier: 🚨 BOOK NOW! Avengers Avengers: Doomsday (English  •  MS-Infinity Vsn 3d)
+3× 📅 New date
+
+📅 NEW DATE OPENED: 19 Dec 2026
+   📍 Prasads Multiplex: Hyderabad (1 showtime(s))
+      08:00 AM · Infinity Vision 3D/PCX Screen
+      👉 https://in.bookmyshow.com/cinemas/hyderabad/prasads-multiplex-hyderabad/buytickets/PRHN/20261219
+   📍 ALLU Cinemas: Kokapet (2 showtime(s))
+      10:00 AM · LASER 4K ATMOS
+      11:00 PM · LASER 4K ATMOS
+      👉 https://in.bookmyshow.com/cinemas/hyderabad/allu-cinemas-kokapet/buytickets/ALUC/20261219
+
+📅 NEW DATE OPENED: 20 Dec 2026
+   📍 Prasads Multiplex: Hyderabad (1 showtime(s))
+      08:00 AM · Infinity Vision 3D/PCX Screen
+      👉 https://in.bookmyshow.com/cinemas/hyderabad/prasads-multiplex-hyderabad/buytickets/PRHN/20261220
+   📍 ALLU Cinemas: Kokapet (2 showtime(s))
+      10:00 AM · LASER 4K ATMOS
+      11:00 PM · LASER 4K ATMOS
+      👉 https://in.bookmyshow.com/cinemas/hyderabad/allu-cinemas-kokapet/buytickets/ALUC/20261220
+
+📅 NEW DATE OPENED: 22 Dec 2026
+   📍 Prasads Multiplex: Hyderabad (1 showtime(s))
+      08:00 AM · Infinity Vision 3D/PCX Screen
+      👉 https://in.bookmyshow.com/cinemas/hyderabad/prasads-multiplex-hyderabad/buytickets/PRHN/20261222
+   📍 ALLU Cinemas: Kokapet (1 showtime(s))
+      10:00 AM · LASER 4K ATMOS
+      👉 https://in.bookmyshow.com/cinemas/hyderabad/allu-cinemas-kokapet/buytickets/ALUC/20261222
+
+🎟️ All theatres (master link):
+https://in.bookmyshow.com/movies/hyderabad/avengers-doomsday/buytickets/ET00526306
+
+🕒 Checked: 29 Nov 2026, 11:36 AM Show full message
+
+Thought Process
+I'll take a look at your project. Let me fetch the code from GitHub and analyze why you're getting duplicate/increased alerts after your recent fix.
+
+The WebFetch didn't return the code. Let me download it directly.
+
+Found the recent fix (commit 760ce6d, committed at 17:05 — same moment as your first alert). Now let me confirm the root cause by checking how the state file's dates evolved across recent runs.
+
+Confirmed the root cause. Let me show you the smoking gun before I patch it.
+
+What's happening
+I traced your bms_state_avengers.json across the last few runs. The dates dict is flickering wildly run-to-run, even though BMS hasn't actually changed anything:
+
+Commit (UTC)
+shows
+dates tracked
+709b4ca 11:24	34	17,18,19,20,21,22,23
+23b2c8a 11:31	16	17,22,23 ← 18,19,20,21 vanished
+a151095 11:35	18	17,18,21 ← 19,20,22,23 vanished
+38801cf 11:36	28	17,18,19,20,22 ← 21,23 vanished
+c4a7039 11:40	23	17,18,19,21 ← 20,22,23 vanished
+
+Now map that to your two alerts (11:35 AM IST = 17:05 UTC, 11:36 AM IST = 17:06 UTC):
+
+17:05 alert ran at the a151095 commit. Previous state (23b2c8a) had dropped dates 18 and 21. When they reappeared, detect_changes saw old_status is None → fired NEW DATE OPENED: 18 Dec and 21 Dec. Exactly your alert.
+17:06 alert ran at 38801cf. Previous state (a151095) was missing 19, 20, 22. They reappeared → fired 19, 20, 22 Dec. Exactly your alert.
+Why the state flickers
+BookMyShow's API is flaky under anti-bot throttling — your two-step fetch (warmup + API) sometimes returns None for individual dates or returns a 200 with partial showtimeWidgets (note the show count bouncing 34→16→18→28→23). Your code only bails out when everything fails:
+
+python
+if fetch_failed and not all_shows and not all_dates:   # main.py:1165
+    return
+So a partial failure still calls save_state(new_state) with the missing dates/shows. Next run they reappear → set(new_shows) - set(old_shows) and old_status is None treat them as brand new → false alerts.
+
+Why your recent fix (commit 760ce6d, 17:05) made it feel worse
+The fix itself is fine, but it amplified the visibility of this pre-existing flakiness:
+
+NEW DATE alerts now list every venue + every showtime + direct links (much bigger/noisier per false alert).
+It added the 🎟️ NEW SHOW + SEATS AVAILABLE high-urgency category, so reappearing shows with non-sold-out status now blast a 🚨 BOOK NOW! banner.
+The suppression you added (newly_opened_dates) only silences show alerts on dates that fire as new — it doesn't stop the false date alert itself.
+
+The fix
+Stop letting the state shrink on flaky fetches: carry forward last-known-good entries for anything missing this run. Let me patch it.
+
+Now wire the merge into main() so it runs before detect_changes:
+
+Let me prove the fix works by simulating your exact flicker scenario with the real detect_changes / merge_preserved_state functions:
+
+The replay reproduces your exact alert pattern (run 2 → 2 false alerts for 18 & 21; run 3 → 3 false alerts for 19, 20 & 22 — matching your 17:05 and 17:06 Telegram alerts), and the merge fix drives all of them to 0 while still alerting correctly when a genuinely new date (25 Dec) opens.
+
+Yes — I cloned your repo and found the bug
+Root cause: BookMyShow's API is flaky under anti-bot throttling, so each run fetches a partial snapshot (your show count bounces 34→16→18→28→23 across runs). Your code only bails when everything fails (main.py:1165), so a partial failure still calls save_state() with the missing dates/shows. Next run they reappear → detect_changes sees old_status is None → fires NEW DATE OPENED for dates that were already known.
+
+I proved this by replaying your actual bms_state_avengers.json flicker through the real detect_changes: it reproduced your exact alert pattern (2 false alerts for 18 & 21, then 3 for 19, 20 & 22).
+
+Why your recent fix (commit 760ce6d) made it feel worse: the fix itself is sound, but it (a) made each NEW DATE alert list every venue + showtime + direct link, and (b) added the 🎟️ NEW SHOW + SEATS AVAILABLE high-urgency category with a 🚨 BOOK NOW! banner. So the pre-existing flakiness got much louder and more visible. Your newly_opened_dates suppression only silences show alerts on falsely-"new" dates — it can't stop the false date alert itself.
+
+The fix
+I added one function, merge_preserved_state(), and one call before detect_changes. It carries forward last-known-good entries for anything the current (flaky) fetch missed, so the state becomes a stable union over time and only genuinely new dates/shows trigger alerts.
+
+Verified with the simulation above:
+
+Without the fix: 6 false NEW DATE alerts over 4 flaky runs (matches your storm).
+With the fix: 0 false alerts over the same 4 flaky runs.
+A genuinely new date (25 Dec) still alerts correctly. ✓
+Patched file (drop-in replacement, compiles clean): main.py
+
+Two things to know after you deploy it
+One residual burst is possible. Your currently committed state (c4a7039) is already missing dates 20, 22, 23. The first run after deploying may emit one alert for those as they reappear — then the merge kicks in and it's stable forever after. To skip even that one burst, reseed the baseline once: delete bms_state_avengers.json (and bms_state_dune.json) and let the next run store a fresh full baseline (it just sends the silent "✅ LIVE" confirmation, no alerts).
+Optional hardening if the flakiness itself bothers you: the per-date fetch loop has no retry. Adding 1–2 retries with a short backoff on fetch_bms returning None would reduce how often the merge has to fall back to preserved state. The merge fix is sufficient on its own, though — false alerts stop regardless of how flaky BMS gets.
+Test script (so you can re-run the proof yourself): test_merge_fix.py
+
+Generated files
+2
+File
+main.cpython-312
+· pyc
+Python
+main
+· py
+thanks for identifying the bug,
+what should i do now..? with your newly generated files
+
+some samples each and every run im getting alert
+🚨 BOOK NOW! Dune Dune: Part Three (English  •  2D)
+1× 🔓 Theatre unblocked · 6× 📅 New date
+
+🔓 THEATRE UNBLOCKED: Prasads Multiplex: Hyderabad — now selling tickets (8 show(s))
+   05:45 PM · PCX Screen · 16 Dec 2026
+   08:20 PM · PCX Screen · 17 Dec 2026
+   11:05 AM · PCX Screen · 18 Dec 2026
+   ...and 5 more
+
+   👉 https://in.bookmyshow.com/cinemas/hyderabad/prasads-multiplex-hyderabad/buytickets/PRHN/20261216
+
+📅 NEW DATE OPENED: 17 Dec 2026
+   📍 Prasads Multiplex: Hyderabad (1 showtime(s))
+      08:20 PM · PCX Screen
+      👉 https://in.bookmyshow.com/cinemas/hyderabad/prasads-multiplex-hyderabad/buytickets/PRHN/20261217
+
+📅 NEW DATE OPENED: 18 Dec 2026
+   📍 Prasads Multiplex: Hyderabad (2 showtime(s))
+      11:05 AM · PCX Screen
+      05:20 PM · PCX Screen
+      👉 https://in.bookmyshow.com/cinemas/hyderabad/prasads-multiplex-hyderabad/buytickets/PRHN/20261218
+
+📅 NEW DATE OPENED: 19 Dec 2026
+   📍 Prasads Multiplex: Hyderabad (1 showtime(s))
+      11:05 AM · PCX Screen
+      👉 https://in.bookmyshow.com/cinemas/hyderabad/prasads-multiplex-hyderabad/buytickets/PRHN/20261219
+
+📅 NEW DATE OPENED: 20 Dec 2026
+   📍 Prasads Multiplex: Hyderabad (1 showtime(s))
+      11:05 AM · PCX Screen
+      👉 https://in.bookmyshow.com/cinemas/hyderabad/prasads-multiplex-hyderabad/buytickets/PRHN/20261220
+
+📅 NEW DATE OPENED: 21 Dec 2026
+   📍 Prasads Multiplex: Hyderabad (1 showtime(s))
+      11:05 AM · PCX Screen
+      👉 https://in.bookmyshow.com/cinemas/hyderabad/prasads-multiplex-hyderabad/buytickets/PRHN/20261221
+
+📅 NEW DATE OPENED: 23 Dec 2026
+   📍 Prasads Multiplex: Hyderabad (1 showtime(s))
+      11:05 AM · PCX Screen
+      👉 https://in.bookmyshow.com/cinemas/hyderabad/prasads-multiplex-hyderabad/buytickets/PRHN/20261223
+
+🎟️ All theatres (master link):
+https://in.bookmyshow.com/movies/hyderabad/dune-part-three/buytickets/ET00491771
+
+🕒 Checked: 29 Nov 2026, 11:42 AM
+
+BookMyShow (https://in.bookmyshow.com/cinemas/hyderabad/prasads-multiplex-hyderabad/buytickets/PRHN/20261216)
+Prasads Multiplex: Hyderabad | Movie Showtimes & Ticket Booking Near You in Hyderabad - BookMyShow
+Check out movie ticket rates and show timings at Prasads Multiplex: Hyderabad. Book tickets online for latest movies near you in Hyderabad on BookMyShow. Show full message
+
+Thought Process
+Good — the Dune alerts confirm the same root cause (every run re-firing "NEW DATE" for 17/18/19/20/21/23 Dec). Here's exactly what to do, in order.
+
+Step 1 — Replace main.py in your repo
+You have the patched file at main.py. Pick whichever is easiest:
+
+Option A: locally with git (recommended)
+
+bash
+git clone https://github.com/mithileshbabujanga-png/bms-ticket-monitor.git
+cd bms-ticket-monitor
+# overwrite main.py with the patched version you downloaded
+# (save the downloaded file over main.py)
+git add main.py
+git commit -m "fix: preserve state across flaky BMS fetches to stop false NEW DATE / THEATRE UNBLOCKED alerts"
+git push
+Option B: GitHub web UI
+
+Open https://github.com/mithileshbabujanga-png/bms-ticket-monitor/blob/main/main.py
+Click the pencil icon (Edit).
+Select all (Ctrl/Cmd-A), delete.
+Open my patched main.py, copy its full contents, paste into the editor.
+Commit directly to main.
+GitHub Actions runs every 5 minutes on */5 cron, so the next run after your push will use the patched code automatically — no workflow change needed.
+
+Step 2 — Clear the stale baseline (important)
+Your currently committed state files are already in the bad shrunk state from the flicker (Dune's bms_state_dune.json is missing dates that will reappear next run, and Avengers' is too). If you skip this, you'll get one final burst on the first patched run before the merge kicks in.
+
+Clear both state files in one commit:
+
+bash
+# in your repo root, after pushing the main.py fix
+echo '{"shows":{},"dates":{},"venues":{}}' > bms_state_avengers.json
+echo '{"shows":{},"dates":{},"venues":{}}' > bms_state_dune.json
+git add bms_state_avengers.json bms_state_dune.json
+git commit -m "chore(state): reset baseline after merge fix"
+git push
+Or do it via the GitHub web UI: open each file, edit, replace contents with {"shows":{},"dates":{},"venues":{}}, commit.
+
+The next GitHub Actions run will treat this empty state as a fresh baseline — main.py prints First run — baseline stored, no changes to report yet. and sends one silent ✅ BMS Notifier is LIVE message per movie (no sound). From then on, only genuinely new dates / shows / status changes will alert you.
+
+Step 3 — Verify
+Open the Actions tab: https://github.com/mithileshbabujanga-png/bms-ticket-monitor/actions
+Wait for the next scheduled run (within 5 minutes) or click "Run workflow" manually.
+In the run logs you should see, for each movie:
+First run — baseline stored, no changes to report yet.
+Telegram sent to chat ... (silent) — that's the LIVE confirmation, not an alert.
+The state files will get auto-committed back with the full date list. Subsequent runs should print No changes since last check.
+If a run still prints NEW DATE OPENED for dates that were already open, the merge didn't take effect — check that your pushed main.py contains the merge_preserved_state function (search the file for it). If the LIVE message arrives but you then get a real-looking alert a few runs later for dates that didn't actually just open on BMS, send me that alert and I'll dig deeper — but the simulation already shows this scenario produces zero false alerts.
+
+Summary
+The patched main.py is the only code change. Drop it in, push.
+Reset both bms_state_*.json to {"shows":{},"dates":{},"venues":{}} once, so the first patched run starts from a clean baseline instead of the corrupted shrunk state.
+Nothing else (workflow, secrets, env vars) needs to change.
+The test script test_merge_fix.py is just for your reference — you don't need to deploy it. It proves the fix reproduces and resolves your exact alert pattern if you ever want to re-verify.
+Send a Message
+
+
+Connect IM
+
+GLM-5.2
+Max
+
 """
 BMS Ticket Checker — Telegram + Email notifier for Avengers: Doomsday.
 Cloud mode for GitHub Actions. Runs once, checks configured movie, alerts on changes.
@@ -527,6 +789,70 @@ def build_state(shows, dates):
                 venue_state[s.venue_code]["has_available"] = True
     date_state = {d.date_code: d.status for d in dates}
     return {"shows": show_state, "dates": date_state, "venues": venue_state}
+
+def merge_preserved_state(old_state, new_state):
+    """Carry forward dates, shows, and venue info from old_state that are
+    MISSING in new_state.
+
+    BookMyShow's API is flaky under anti-bot throttling: a single run often
+    returns partial data — some date fetches come back as None, and some
+    otherwise-200 responses omit entire venues' showtimes. Without this
+    merge, those missing dates/shows vanish from the saved state, then
+    reappear on the next successful run and re-fire as 'NEW DATE OPENED' /
+    'NEW SHOW' / 'THEATRE UNBLOCKED' — even though nothing actually changed
+    on BMS.
+
+    By carrying forward the last-known-good entry for anything not refreshed
+    this run, the state becomes a stable union over time and only genuinely
+    new dates/shows trigger alerts. A carried-forward show keeps its
+    last-known status, so status-change diffs (e.g. SOLD OUT -> AVAILABLE)
+    are not falsely triggered either.
+
+    Trade-off: a date/show that BMS genuinely removes will linger in state.
+    For a ticket monitor watching a fixed booking window this is acceptable
+    (shows don't get deleted once listed, they only sell out), and it is far
+    less bad than re-alerting on stable data every 5 minutes.
+    """
+    if not old_state:
+        return new_state
+
+    old_shows = old_state.get("shows", {})
+    new_shows = new_state.get("shows", {})
+    old_dates = old_state.get("dates", {})
+    new_dates = new_state.get("dates", {})
+
+    # Carry forward shows not seen this run (preserves last-known status)
+    for key, show in old_shows.items():
+        if key not in new_shows:
+            new_shows[key] = show
+
+    # Carry forward dates not seen this run
+    for dc, status in old_dates.items():
+        if dc not in new_dates:
+            new_dates[dc] = status
+
+    # Rebuild the per-venue aggregate from the MERGED show set so
+    # show_count / has_available reflect the union, not just this run's
+    # (possibly partial) data. Prevents false 'THEATRE UNBLOCKED' alerts
+    # when a venue's shows momentarily drop out of a flaky response.
+    venue_state = {}
+    for s in new_shows.values():
+        vcode = s.get("venue_code", "")
+        if not vcode:
+            continue
+        if vcode not in venue_state:
+            venue_state[vcode] = {
+                "name": s.get("venue", ""),
+                "show_count": 0,
+                "has_available": False,
+            }
+        venue_state[vcode]["show_count"] += 1
+        if s.get("status") != "0":
+            venue_state[vcode]["has_available"] = True
+    new_state["shows"] = new_shows
+    new_state["dates"] = new_dates
+    new_state["venues"] = venue_state
+    return new_state
 
 def detect_changes(old_state, new_state, region_slug=""):
     """Detect changes between old and new state.
@@ -1205,6 +1531,12 @@ def main():
     new_state = build_state(filtered, tracked_dates)
     old_state = load_state()
     is_baseline = not old_state
+    # Merge last-known-good state for anything this run's (possibly flaky)
+    # fetch missed, so dates/shows never vanish from state and re-fire as
+    # 'NEW' on the next successful run. Must happen BEFORE detect_changes
+    # so the diff sees the stable union, not the partial snapshot.
+    if not is_baseline:
+        new_state = merge_preserved_state(old_state, new_state)
     changes = [] if is_baseline else detect_changes(old_state, new_state, region_slug)
     save_state(new_state)
 
