@@ -18,6 +18,7 @@ import os
 import re
 import sys
 import json
+import time
 from html import escape
 from datetime import datetime
 from dataclasses import dataclass, field
@@ -257,13 +258,9 @@ def fetch_bms(event_code, date_code, region_code, region_slug,
         "sec-fetch-user": "?1",
         "upgrade-insecure-requests": "1",
     }
-    try:
-        warmup = session.get(page_url, headers=warmup_headers, timeout=15)
-        print(f"  warmup: HTTP {warmup.status_code} "
-              f"({len(session.cookies)} cookies)")
-    except requests.RequestException as e:
-        print(f"  warmup failed: {e}")
-        # Continue anyway — sometimes API works without warmup
+    # Warmup + API call happen inside the retry loop below. The warmup is
+    # re-run on each attempt to refresh anti-bot cookies, which materially
+    # improves the chance of a full (not partial) response.
 
     # Step 2: API call with warmed session
     api_headers = {
@@ -297,15 +294,35 @@ def fetch_bms(event_code, date_code, region_code, region_slug,
         "memberId": "", "lsId": "", "subCode": "",
         "lat": lat, "lon": lon,
     }
-    try:
-        resp = session.get(API_URL, headers=api_headers,
-                           params=params, timeout=15)
-        if resp.status_code == 200:
-            return resp.json()
-        body_preview = resp.text[:200] if resp.text else "(empty)"
-        print(f"  HTTP {resp.status_code}: {body_preview}")
-    except requests.RequestException as e:
-        print(f"  Request failed: {e}")
+    # BMS throttles aggressively under anti-bot. Retry warmup + API a few
+    # times so a single run captures all dates instead of a partial snapshot
+    # (partial snapshots leave holes in state that re-fire as 'NEW' alerts on
+    # the next successful run, even with the merge-preserve fix).
+    MAX_ATTEMPTS = 3
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            warmup = session.get(page_url, headers=warmup_headers, timeout=15)
+            print(f"  warmup {attempt}/{MAX_ATTEMPTS}: HTTP {warmup.status_code} "
+                  f"({len(session.cookies)} cookies)")
+        except requests.RequestException as e:
+            print(f"  warmup {attempt}/{MAX_ATTEMPTS} failed: {e}")
+            # Continue anyway — sometimes the API works without warmup
+        try:
+            resp = session.get(API_URL, headers=api_headers,
+                               params=params, timeout=15)
+            if resp.status_code == 200:
+                parsed = resp.json()
+                if parsed:  # non-empty body
+                    return parsed
+                print(f"  attempt {attempt}/{MAX_ATTEMPTS}: HTTP 200 but empty body")
+            else:
+                body_preview = resp.text[:200] if resp.text else "(empty)"
+                print(f"  attempt {attempt}/{MAX_ATTEMPTS}: "
+                      f"HTTP {resp.status_code}: {body_preview}")
+        except requests.RequestException as e:
+            print(f"  attempt {attempt}/{MAX_ATTEMPTS} request failed: {e}")
+        if attempt < MAX_ATTEMPTS:
+            time.sleep(2 * attempt)  # 2s, then 4s backoff
     return None
 
 # ──────────────────────────────────────────────────────────────────────
@@ -694,13 +711,25 @@ def detect_changes(old_state, new_state, region_slug=""):
             venue_shows = [s for s in new_shows.values() if s["venue_code"] == vcode]
             date_for_url = venue_shows[0]["date"] if venue_shows else None
             url = cinema_url(vcode, vinfo["name"], date_for_url, region_slug) if date_for_url else None
-            # List up to 3 showtimes
+            # Deduplicate showtimes by (time, screen_attr, date) — BMS returns
+            # one entry per category (3D PLATINUM, 3D GOLD, ...) but they're
+            # all the same showtime. Show each unique slot once. Mirrors the
+            # dedup already done in the NEW DATE OPENED block above, so the
+            # listed sample matches the count semantics there.
+            seen_slots = set()
+            unique_shows = []
+            for show in venue_shows:
+                slot_key = (show["time"], show.get("screen_attr", ""), show["date"])
+                if slot_key not in seen_slots:
+                    seen_slots.add(slot_key)
+                    unique_shows.append(show)
+            # List up to 3 unique showtimes
             show_lines = []
-            for show in venue_shows[:3]:
+            for show in unique_shows[:3]:
                 screen = f" · {show['screen_attr']}" if show.get("screen_attr") else ""
                 show_lines.append(f"   {show['time']}{screen} · {format_date(show['date'])}")
-            if len(venue_shows) > 3:
-                show_lines.append(f"   ...and {len(venue_shows) - 3} more")
+            if len(unique_shows) > 3:
+                show_lines.append(f"   ...and {len(unique_shows) - 3} more")
             url_line = f"\n   👉 {url}" if url else ""
             shows_block = "\n".join(show_lines) + "\n" if show_lines else ""
             changes.append(
@@ -1268,7 +1297,13 @@ def main():
 
     new_state = build_state(filtered, tracked_dates)
     old_state = load_state()
-    is_baseline = not old_state
+    # Treat as baseline if there is NO prior state OR the prior state has no
+    # shows yet (e.g. a reset file written as {} OR {"shows":{},...}). A
+    # truthy-but-empty state dict must still seed silently — otherwise
+    # detect_changes diffs an empty shows/dates/venues set against live data
+    # and fires NEW DATE / THEATRE UNBLOCKED for everything that already
+    # exists on BMS (exactly the false storm seen after a bad reset).
+    is_baseline = not old_state or not old_state.get("shows")
     # Merge last-known-good state for anything this run's (possibly flaky)
     # fetch missed, so dates/shows never vanish from state and re-fire as
     # 'NEW' on the next successful run. Must happen BEFORE detect_changes
