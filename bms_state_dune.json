@@ -2,11 +2,13 @@
   "shows": {
     "PRHN|259279|20261216|GOLD": {
       "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
       "time": "05:45 PM",
       "date": "20261216",
       "cat": "GOLD",
       "price": "295.00",
-      "status": "0"
+      "status": "0",
+      "screen_attr": "PCX Screen"
     }
   },
   "dates": {
