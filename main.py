@@ -1018,26 +1018,61 @@ def main():
     parsed = parse_bms_url(CONFIG["url"])
     event_code = parsed["event_code"]
     region_slug = parsed["region_slug"]
-    url_date = parsed.get("date_code", "")
     if not event_code or not region_slug:
         print("  Invalid BMS_URL. Could not extract event/region.")
         sys.exit(1)
     region_code, region_slug_r, lat, lon, geohash = resolve_region(region_slug)
 
     raw_dates = CONFIG["dates"].strip()
-    if raw_dates:
-        date_list = [d.strip() for d in raw_dates.split(",") if d.strip()]
-    elif url_date:
-        date_list = [url_date]
-    else:
-        date_list = [""]
+    explicit_dates = ([d.strip() for d in raw_dates.split(",") if d.strip()]
+                      if raw_dates else [])
     print(f"  Event: {event_code}  Region: {region_code}  "
-          f"Dates: {date_list}")
+          f"Explicit dates: {explicit_dates or '(auto)'}")
 
     all_shows = []
     all_dates = []
     movie_info = {"name": "Unknown", "language": ""}
     fetch_failed = False
+
+    # ── Two-phase fetch ──
+    # BMS API only returns shows for ONE date per call. To see shows on
+    # all dates, we need to:
+    #   Phase 1: Fetch with dateCode="" to get the list of all available dates
+    #   Phase 2: Fetch again for EACH date to get that date's shows
+    #
+    # If BMS_DATES is explicitly set, we skip Phase 1 and just fetch those
+    # specific dates.
+
+    if explicit_dates:
+        # User specified exact dates — fetch each one
+        date_list = explicit_dates
+    else:
+        # Phase 1: fetch with dateCode="" to discover all available dates
+        print("  Phase 1: Discovering available dates...")
+        data = fetch_bms(event_code, "", region_code,
+                         region_slug_r, lat, lon, geohash)
+        if not data:
+            print("  Phase 1 fetch failed.")
+            fetch_failed = True
+            date_list = []
+        else:
+            if movie_info["name"] == "Unknown":
+                movie_info = parse_movie_info(data)
+            discovered_dates = parse_dates(data)
+            all_dates.extend(discovered_dates)
+            # Also grab shows from this first fetch (they're for the default date)
+            first_shows = parse_shows(data)
+            all_shows.extend(first_shows)
+            # Build date_list from discovered dates, excluding the one we
+            # already fetched (the default date, which is typically the
+            # first bookable date)
+            already_fetched_dates = set(s.date_code for s in first_shows)
+            date_list = [d.date_code for d in discovered_dates
+                         if d.date_code and d.date_code not in already_fetched_dates]
+            print(f"  Discovered {len(discovered_dates)} dates, "
+                  f"fetching shows for {len(date_list)} remaining date(s)...")
+
+    # Phase 2: fetch shows for each date
     for dc in date_list:
         data = fetch_bms(event_code, dc, region_code,
                          region_slug_r, lat, lon, geohash)
@@ -1047,7 +1082,13 @@ def main():
             continue
         if movie_info["name"] == "Unknown":
             movie_info = parse_movie_info(data)
-        all_dates.extend(parse_dates(data))
+        # parse_dates() may return dates we've already seen — deduplicate
+        new_dates = parse_dates(data)
+        existing_date_codes = set(d.date_code for d in all_dates)
+        for d in new_dates:
+            if d.date_code not in existing_date_codes:
+                all_dates.append(d)
+                existing_date_codes.add(d.date_code)
         all_shows.extend(parse_shows(data))
 
     if fetch_failed and not all_shows and not all_dates:
