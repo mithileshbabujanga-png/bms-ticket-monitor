@@ -8,7 +8,7 @@
       "cat": "GOLD + 3D GlassL",
       "price": "400.00",
       "status": "1",
-      "screen_attr": "Infinity Vision 3D/PCX Screen"
+      "screen_attr": "PCX Screen"
     },
     "PRHN|259275|20261217|GOLD + 3D GlassL": {
       "venue": "Prasads Multiplex: Hyderabad",
@@ -18,7 +18,7 @@
       "cat": "GOLD + 3D GlassL",
       "price": "400.00",
       "status": "1",
-      "screen_attr": "Infinity Vision 3D/PCX Screen"
+      "screen_attr": "PCX Screen"
     },
     "PRHN|259276|20261217|GOLD + 3D GlassL": {
       "venue": "Prasads Multiplex: Hyderabad",
@@ -28,7 +28,7 @@
       "cat": "GOLD + 3D GlassL",
       "price": "400.00",
       "status": "1",
-      "screen_attr": "Infinity Vision 3D/PCX Screen"
+      "screen_attr": "PCX Screen"
     },
     "ALUC|7007|20261217|3D PLATINUM": {
       "venue": "ALLU Cinemas: Kokapet",
@@ -138,7 +138,7 @@
       "cat": "GOLD + 3D GlassL",
       "price": "400.00",
       "status": "1",
-      "screen_attr": "Infinity Vision 3D/PCX Screen"
+      "screen_attr": "PCX Screen"
     },
     "ALUC|7047|20261218|3D PLATINUM": {
       "venue": "ALLU Cinemas: Kokapet",
@@ -188,7 +188,7 @@
       "cat": "GOLD + 3D GlassL",
       "price": "400.00",
       "status": "0",
-      "screen_attr": "Infinity Vision 3D/PCX Screen"
+      "screen_attr": "PCX Screen"
     },
     "ALUC|7048|20261219|3D PLATINUM": {
       "venue": "ALLU Cinemas: Kokapet",
@@ -238,7 +238,7 @@
       "cat": "GOLD + 3D GlassL",
       "price": "400.00",
       "status": "0",
-      "screen_attr": "Infinity Vision 3D/PCX Screen"
+      "screen_attr": "PCX Screen"
     },
     "ALUC|7049|20261220|3D PLATINUM": {
       "venue": "ALLU Cinemas: Kokapet",
@@ -288,7 +288,7 @@
       "cat": "GOLD + 3D GlassL",
       "price": "400.00",
       "status": "1",
-      "screen_attr": "Infinity Vision 3D/PCX Screen"
+      "screen_attr": "PCX Screen"
     },
     "ALUC|7521|20261221|3D PLATINUM": {
       "venue": "ALLU Cinemas: Kokapet",
@@ -318,7 +318,7 @@
       "cat": "GOLD + 3D GlassL",
       "price": "400.00",
       "status": "1",
-      "screen_attr": "Infinity Vision 3D/PCX Screen"
+      "screen_attr": "PCX Screen"
     },
     "ALUC|7522|20261222|3D PLATINUM": {
       "venue": "ALLU Cinemas: Kokapet",
@@ -347,8 +347,8 @@
       "date": "20261223",
       "cat": "GOLD + 3D GlassL",
       "price": "400.00",
-      "status": "2",
-      "screen_attr": "Infinity Vision 3D/PCX Screen"
+      "status": "1",
+      "screen_attr": "PCX Screen"
     },
     "ALUC|7523|20261223|3D PLATINUM": {
       "venue": "ALLU Cinemas: Kokapet",
