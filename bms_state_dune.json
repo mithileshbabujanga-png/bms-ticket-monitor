@@ -20,61 +20,11 @@
       "status": "1",
       "screen_attr": "PCX Screen"
     },
-    "PRHN|259431|20261220|GOLD": {
-      "venue": "Prasads Multiplex: Hyderabad",
-      "venue_code": "PRHN",
-      "time": "11:05 AM",
-      "date": "20261220",
-      "cat": "GOLD",
-      "price": "295.00",
-      "status": "1",
-      "screen_attr": "PCX Screen"
-    },
-    "PRHN|259433|20261220|GOLD": {
-      "venue": "Prasads Multiplex: Hyderabad",
-      "venue_code": "PRHN",
-      "time": "05:20 PM",
-      "date": "20261220",
-      "cat": "GOLD",
-      "price": "295.00",
-      "status": "1",
-      "screen_attr": "PCX Screen"
-    },
-    "PRHN|259642|20261221|GOLD": {
-      "venue": "Prasads Multiplex: Hyderabad",
-      "venue_code": "PRHN",
-      "time": "11:05 AM",
-      "date": "20261221",
-      "cat": "GOLD",
-      "price": "295.00",
-      "status": "2",
-      "screen_attr": "PCX Screen"
-    },
     "PRHN|259271|20261217|GOLD": {
       "venue": "Prasads Multiplex: Hyderabad",
       "venue_code": "PRHN",
       "time": "08:20 PM",
       "date": "20261217",
-      "cat": "GOLD",
-      "price": "295.00",
-      "status": "1",
-      "screen_attr": "PCX Screen"
-    },
-    "PRHN|259257|20261218|GOLD": {
-      "venue": "Prasads Multiplex: Hyderabad",
-      "venue_code": "PRHN",
-      "time": "11:05 AM",
-      "date": "20261218",
-      "cat": "GOLD",
-      "price": "295.00",
-      "status": "1",
-      "screen_attr": "PCX Screen"
-    },
-    "PRHN|259260|20261218|GOLD": {
-      "venue": "Prasads Multiplex: Hyderabad",
-      "venue_code": "PRHN",
-      "time": "05:20 PM",
-      "date": "20261218",
       "cat": "GOLD",
       "price": "295.00",
       "status": "1",
@@ -100,14 +50,24 @@
       "status": "1",
       "screen_attr": "PCX Screen"
     },
-    "PRHN|259654|20261223|GOLD": {
+    "PRHN|259431|20261220|GOLD": {
       "venue": "Prasads Multiplex: Hyderabad",
       "venue_code": "PRHN",
       "time": "11:05 AM",
-      "date": "20261223",
+      "date": "20261220",
       "cat": "GOLD",
       "price": "295.00",
-      "status": "2",
+      "status": "1",
+      "screen_attr": "PCX Screen"
+    },
+    "PRHN|259433|20261220|GOLD": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "05:20 PM",
+      "date": "20261220",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "1",
       "screen_attr": "PCX Screen"
     },
     "PRHN|259648|20261222|GOLD": {
@@ -119,17 +79,57 @@
       "price": "295.00",
       "status": "2",
       "screen_attr": "PCX Screen"
+    },
+    "PRHN|259654|20261223|GOLD": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "11:05 AM",
+      "date": "20261223",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "2",
+      "screen_attr": "PCX Screen"
+    },
+    "PRHN|259642|20261221|GOLD": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "11:05 AM",
+      "date": "20261221",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "2",
+      "screen_attr": "PCX Screen"
+    },
+    "PRHN|259257|20261218|GOLD": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "11:05 AM",
+      "date": "20261218",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "1",
+      "screen_attr": "PCX Screen"
+    },
+    "PRHN|259260|20261218|GOLD": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "05:20 PM",
+      "date": "20261218",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "1",
+      "screen_attr": "PCX Screen"
     }
   },
   "dates": {
     "20261216": "BOOKABLE",
-    "20261220": "AVAILABLE",
-    "20261221": "AVAILABLE",
     "20261217": "AVAILABLE",
-    "20261218": "AVAILABLE",
     "20261219": "AVAILABLE",
+    "20261220": "AVAILABLE",
+    "20261222": "AVAILABLE",
     "20261223": "AVAILABLE",
-    "20261222": "AVAILABLE"
+    "20261221": "AVAILABLE",
+    "20261218": "AVAILABLE"
   },
   "venues": {
     "PRHN": {
