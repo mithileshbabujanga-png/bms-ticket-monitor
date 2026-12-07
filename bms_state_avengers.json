@@ -7,37 +7,7 @@
       "date": "20261217",
       "cat": "GOLD + 3D GlassL",
       "price": "400.00",
-      "status": "0",
-      "screen_attr": "PCX Screen"
-    },
-    "PRHN|259274|20261217|GOLD + 3D GlassL": {
-      "venue": "Prasads Multiplex: Hyderabad",
-      "venue_code": "PRHN",
-      "time": "11:05 AM",
-      "date": "20261217",
-      "cat": "GOLD + 3D GlassL",
-      "price": "400.00",
-      "status": "0",
-      "screen_attr": "PCX Screen"
-    },
-    "PRHN|259275|20261217|GOLD + 3D GlassL": {
-      "venue": "Prasads Multiplex: Hyderabad",
-      "venue_code": "PRHN",
-      "time": "02:10 PM",
-      "date": "20261217",
-      "cat": "GOLD + 3D GlassL",
-      "price": "400.00",
-      "status": "0",
-      "screen_attr": "PCX Screen"
-    },
-    "PRHN|259276|20261217|GOLD + 3D GlassL": {
-      "venue": "Prasads Multiplex: Hyderabad",
-      "venue_code": "PRHN",
-      "time": "05:15 PM",
-      "date": "20261217",
-      "cat": "GOLD + 3D GlassL",
-      "price": "400.00",
-      "status": "0",
+      "status": "1",
       "screen_attr": "PCX Screen"
     },
     "ALUC|7007|20261217|3D PLATINUM": {
@@ -379,6 +349,36 @@
       "price": "335.00",
       "status": "1",
       "screen_attr": "LASER 4K ATMOS"
+    },
+    "PRHN|259274|20261217|GOLD + 3D GlassL": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "11:05 AM",
+      "date": "20261217",
+      "cat": "GOLD + 3D GlassL",
+      "price": "400.00",
+      "status": "0",
+      "screen_attr": "PCX Screen"
+    },
+    "PRHN|259275|20261217|GOLD + 3D GlassL": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "02:10 PM",
+      "date": "20261217",
+      "cat": "GOLD + 3D GlassL",
+      "price": "400.00",
+      "status": "0",
+      "screen_attr": "PCX Screen"
+    },
+    "PRHN|259276|20261217|GOLD + 3D GlassL": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "05:15 PM",
+      "date": "20261217",
+      "cat": "GOLD + 3D GlassL",
+      "price": "400.00",
+      "status": "0",
+      "screen_attr": "PCX Screen"
     }
   },
   "dates": {
