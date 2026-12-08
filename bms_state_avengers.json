@@ -10,16 +10,6 @@
       "status": "1",
       "screen_attr": "PCX Screen"
     },
-    "PRHN|259274|20261217|GOLD + 3D GlassL": {
-      "venue": "Prasads Multiplex: Hyderabad",
-      "venue_code": "PRHN",
-      "time": "11:05 AM",
-      "date": "20261217",
-      "cat": "GOLD + 3D GlassL",
-      "price": "400.00",
-      "status": "0",
-      "screen_attr": "PCX Screen"
-    },
     "PRHN|259275|20261217|GOLD + 3D GlassL": {
       "venue": "Prasads Multiplex: Hyderabad",
       "venue_code": "PRHN",
@@ -240,6 +230,16 @@
       "status": "0",
       "screen_attr": "LASER 4K ATMOS"
     },
+    "PRHN|259430|20261220|GOLD + 3D GlassL": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "08:00 AM",
+      "date": "20261220",
+      "cat": "GOLD + 3D GlassL",
+      "price": "400.00",
+      "status": "1",
+      "screen_attr": "PCX Screen"
+    },
     "ALUC|7049|20261220|3D PLATINUM": {
       "venue": "ALLU Cinemas: Kokapet",
       "venue_code": "ALUC",
@@ -370,14 +370,14 @@
       "status": "1",
       "screen_attr": "LASER 4K ATMOS"
     },
-    "PRHN|259430|20261220|GOLD + 3D GlassL": {
+    "PRHN|259274|20261217|GOLD + 3D GlassL": {
       "venue": "Prasads Multiplex: Hyderabad",
       "venue_code": "PRHN",
-      "time": "08:00 AM",
-      "date": "20261220",
+      "time": "11:05 AM",
+      "date": "20261217",
       "cat": "GOLD + 3D GlassL",
       "price": "400.00",
-      "status": "1",
+      "status": "0",
       "screen_attr": "PCX Screen"
     },
     "PRHN|259272|20261217|GOLD + 3D GlassL": {
