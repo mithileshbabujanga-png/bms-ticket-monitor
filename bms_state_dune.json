@@ -120,6 +120,36 @@
       "status": "2",
       "screen_attr": "PCX Screen"
     },
+    "PRHN|260183|20261225|GOLD": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "11:05 AM",
+      "date": "20261225",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": "PCX Screen"
+    },
+    "PRHN|260185|20261225|GOLD": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "05:20 PM",
+      "date": "20261225",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": "PCX Screen"
+    },
+    "PRHN|260187|20261225|GOLD": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "11:35 PM",
+      "date": "20261225",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": "PCX Screen"
+    },
     "PRHN|260189|20261226|GOLD": {
       "venue": "Prasads Multiplex: Hyderabad",
       "venue_code": "PRHN",
@@ -179,36 +209,6 @@
       "price": "295.00",
       "status": "3",
       "screen_attr": "PCX Screen"
-    },
-    "PRHN|260183|20261225|GOLD": {
-      "venue": "Prasads Multiplex: Hyderabad",
-      "venue_code": "PRHN",
-      "time": "11:05 AM",
-      "date": "20261225",
-      "cat": "GOLD",
-      "price": "295.00",
-      "status": "3",
-      "screen_attr": "PCX Screen"
-    },
-    "PRHN|260185|20261225|GOLD": {
-      "venue": "Prasads Multiplex: Hyderabad",
-      "venue_code": "PRHN",
-      "time": "05:20 PM",
-      "date": "20261225",
-      "cat": "GOLD",
-      "price": "295.00",
-      "status": "3",
-      "screen_attr": "PCX Screen"
-    },
-    "PRHN|260187|20261225|GOLD": {
-      "venue": "Prasads Multiplex: Hyderabad",
-      "venue_code": "PRHN",
-      "time": "11:35 PM",
-      "date": "20261225",
-      "cat": "GOLD",
-      "price": "295.00",
-      "status": "3",
-      "screen_attr": "PCX Screen"
     }
   },
   "dates": {
@@ -220,9 +220,9 @@
     "20261221": "AVAILABLE",
     "20261222": "AVAILABLE",
     "20261223": "AVAILABLE",
+    "20261225": "AVAILABLE",
     "20261226": "AVAILABLE",
-    "20261227": "AVAILABLE",
-    "20261225": "AVAILABLE"
+    "20261227": "AVAILABLE"
   },
   "venues": {
     "PRHN": {
