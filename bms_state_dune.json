@@ -20,16 +20,6 @@
       "status": "0",
       "screen_attr": "PCX Screen"
     },
-    "PRHN|259271|20261217|GOLD": {
-      "venue": "Prasads Multiplex: Hyderabad",
-      "venue_code": "PRHN",
-      "time": "08:20 PM",
-      "date": "20261217",
-      "cat": "GOLD",
-      "price": "295.00",
-      "status": "1",
-      "screen_attr": "PCX Screen"
-    },
     "AMBH|122726|20261218|PLATINUM": {
       "venue": "AMB Cinemas: Gachibowli",
       "venue_code": "AMBH",
@@ -479,11 +469,20 @@
       "price": "295.00",
       "status": "3",
       "screen_attr": "PCX Screen"
+    },
+    "PRHN|259271|20261217|GOLD": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "08:20 PM",
+      "date": "20261217",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "1",
+      "screen_attr": "PCX Screen"
     }
   },
   "dates": {
     "20261216": "BOOKABLE",
-    "20261217": "AVAILABLE",
     "20261218": "AVAILABLE",
     "20261219": "AVAILABLE",
     "20261220": "AVAILABLE",
@@ -492,7 +491,8 @@
     "20261223": "AVAILABLE",
     "20261225": "AVAILABLE",
     "20261226": "AVAILABLE",
-    "20261227": "AVAILABLE"
+    "20261227": "AVAILABLE",
+    "20261217": "AVAILABLE"
   },
   "venues": {
     "PRHN": {
