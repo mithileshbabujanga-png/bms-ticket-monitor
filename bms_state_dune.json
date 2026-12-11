@@ -30,6 +30,116 @@
       "status": "1",
       "screen_attr": "PCX Screen"
     },
+    "AMBH|122726|20261218|PLATINUM": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "10:20 AM",
+      "date": "20261218",
+      "cat": "PLATINUM",
+      "price": "350.00",
+      "status": "0",
+      "screen_attr": "BARCO FLAGSHIP LASER DOLBY ATMOS"
+    },
+    "AMBH|122726|20261218|GOLD": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "10:20 AM",
+      "date": "20261218",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "2",
+      "screen_attr": "BARCO FLAGSHIP LASER DOLBY ATMOS"
+    },
+    "AMBH|122726|20261218|LOUNGERS": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "10:20 AM",
+      "date": "20261218",
+      "cat": "LOUNGERS",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": "BARCO FLAGSHIP LASER DOLBY ATMOS"
+    },
+    "AMBH|122727|20261218|PLATINUM": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "01:35 PM",
+      "date": "20261218",
+      "cat": "PLATINUM",
+      "price": "350.00",
+      "status": "0",
+      "screen_attr": "BARCO FLAGSHIP LASER DOLBY ATMOS"
+    },
+    "AMBH|122727|20261218|GOLD": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "01:35 PM",
+      "date": "20261218",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "2",
+      "screen_attr": "BARCO FLAGSHIP LASER DOLBY ATMOS"
+    },
+    "AMBH|122727|20261218|LOUNGERS": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "01:35 PM",
+      "date": "20261218",
+      "cat": "LOUNGERS",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": "BARCO FLAGSHIP LASER DOLBY ATMOS"
+    },
+    "AMBH|122907|20261218|PLATINUM": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "07:55 PM",
+      "date": "20261218",
+      "cat": "PLATINUM",
+      "price": "350.00",
+      "status": "0",
+      "screen_attr": "BARCO FLAGSHIP LASER DOLBY ATMOS"
+    },
+    "AMBH|122907|20261218|GOLD": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "07:55 PM",
+      "date": "20261218",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "2",
+      "screen_attr": "BARCO FLAGSHIP LASER DOLBY ATMOS"
+    },
+    "AMBH|122907|20261218|LOUNGERS": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "07:55 PM",
+      "date": "20261218",
+      "cat": "LOUNGERS",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": "BARCO FLAGSHIP LASER DOLBY ATMOS"
+    },
+    "PRHN|259257|20261218|GOLD": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "11:05 AM",
+      "date": "20261218",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "1",
+      "screen_attr": "PCX Screen"
+    },
+    "PRHN|259260|20261218|GOLD": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "05:20 PM",
+      "date": "20261218",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "1",
+      "screen_attr": "PCX Screen"
+    },
     "AMBH|122911|20261219|PLATINUM": {
       "venue": "AMB Cinemas: Gachibowli",
       "venue_code": "AMBH",
@@ -369,121 +479,12 @@
       "price": "295.00",
       "status": "3",
       "screen_attr": "PCX Screen"
-    },
-    "AMBH|122726|20261218|PLATINUM": {
-      "venue": "AMB Cinemas: Gachibowli",
-      "venue_code": "AMBH",
-      "time": "10:20 AM",
-      "date": "20261218",
-      "cat": "PLATINUM",
-      "price": "350.00",
-      "status": "0",
-      "screen_attr": "BARCO FLAGSHIP LASER DOLBY ATMOS"
-    },
-    "AMBH|122726|20261218|GOLD": {
-      "venue": "AMB Cinemas: Gachibowli",
-      "venue_code": "AMBH",
-      "time": "10:20 AM",
-      "date": "20261218",
-      "cat": "GOLD",
-      "price": "295.00",
-      "status": "2",
-      "screen_attr": "BARCO FLAGSHIP LASER DOLBY ATMOS"
-    },
-    "AMBH|122726|20261218|LOUNGERS": {
-      "venue": "AMB Cinemas: Gachibowli",
-      "venue_code": "AMBH",
-      "time": "10:20 AM",
-      "date": "20261218",
-      "cat": "LOUNGERS",
-      "price": "295.00",
-      "status": "3",
-      "screen_attr": "BARCO FLAGSHIP LASER DOLBY ATMOS"
-    },
-    "AMBH|122727|20261218|PLATINUM": {
-      "venue": "AMB Cinemas: Gachibowli",
-      "venue_code": "AMBH",
-      "time": "01:35 PM",
-      "date": "20261218",
-      "cat": "PLATINUM",
-      "price": "350.00",
-      "status": "0",
-      "screen_attr": "BARCO FLAGSHIP LASER DOLBY ATMOS"
-    },
-    "AMBH|122727|20261218|GOLD": {
-      "venue": "AMB Cinemas: Gachibowli",
-      "venue_code": "AMBH",
-      "time": "01:35 PM",
-      "date": "20261218",
-      "cat": "GOLD",
-      "price": "295.00",
-      "status": "2",
-      "screen_attr": "BARCO FLAGSHIP LASER DOLBY ATMOS"
-    },
-    "AMBH|122727|20261218|LOUNGERS": {
-      "venue": "AMB Cinemas: Gachibowli",
-      "venue_code": "AMBH",
-      "time": "01:35 PM",
-      "date": "20261218",
-      "cat": "LOUNGERS",
-      "price": "295.00",
-      "status": "3",
-      "screen_attr": "BARCO FLAGSHIP LASER DOLBY ATMOS"
-    },
-    "AMBH|122907|20261218|PLATINUM": {
-      "venue": "AMB Cinemas: Gachibowli",
-      "venue_code": "AMBH",
-      "time": "07:55 PM",
-      "date": "20261218",
-      "cat": "PLATINUM",
-      "price": "350.00",
-      "status": "0",
-      "screen_attr": "BARCO FLAGSHIP LASER DOLBY ATMOS"
-    },
-    "AMBH|122907|20261218|GOLD": {
-      "venue": "AMB Cinemas: Gachibowli",
-      "venue_code": "AMBH",
-      "time": "07:55 PM",
-      "date": "20261218",
-      "cat": "GOLD",
-      "price": "295.00",
-      "status": "2",
-      "screen_attr": "BARCO FLAGSHIP LASER DOLBY ATMOS"
-    },
-    "AMBH|122907|20261218|LOUNGERS": {
-      "venue": "AMB Cinemas: Gachibowli",
-      "venue_code": "AMBH",
-      "time": "07:55 PM",
-      "date": "20261218",
-      "cat": "LOUNGERS",
-      "price": "295.00",
-      "status": "3",
-      "screen_attr": "BARCO FLAGSHIP LASER DOLBY ATMOS"
-    },
-    "PRHN|259257|20261218|GOLD": {
-      "venue": "Prasads Multiplex: Hyderabad",
-      "venue_code": "PRHN",
-      "time": "11:05 AM",
-      "date": "20261218",
-      "cat": "GOLD",
-      "price": "295.00",
-      "status": "1",
-      "screen_attr": "PCX Screen"
-    },
-    "PRHN|259260|20261218|GOLD": {
-      "venue": "Prasads Multiplex: Hyderabad",
-      "venue_code": "PRHN",
-      "time": "05:20 PM",
-      "date": "20261218",
-      "cat": "GOLD",
-      "price": "295.00",
-      "status": "1",
-      "screen_attr": "PCX Screen"
     }
   },
   "dates": {
     "20261216": "BOOKABLE",
     "20261217": "AVAILABLE",
+    "20261218": "AVAILABLE",
     "20261219": "AVAILABLE",
     "20261220": "AVAILABLE",
     "20261221": "AVAILABLE",
@@ -491,8 +492,7 @@
     "20261223": "AVAILABLE",
     "20261225": "AVAILABLE",
     "20261226": "AVAILABLE",
-    "20261227": "AVAILABLE",
-    "20261218": "AVAILABLE"
+    "20261227": "AVAILABLE"
   },
   "venues": {
     "PRHN": {
