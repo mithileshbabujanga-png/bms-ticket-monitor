@@ -1,25 +1,5 @@
 {
   "shows": {
-    "PRHN|259279|20261216|GOLD": {
-      "venue": "Prasads Multiplex: Hyderabad",
-      "venue_code": "PRHN",
-      "time": "05:45 PM",
-      "date": "20261216",
-      "cat": "GOLD",
-      "price": "295.00",
-      "status": "0",
-      "screen_attr": "PCX Screen"
-    },
-    "PRHN|259280|20261216|GOLD": {
-      "venue": "Prasads Multiplex: Hyderabad",
-      "venue_code": "PRHN",
-      "time": "08:50 PM",
-      "date": "20261216",
-      "cat": "GOLD",
-      "price": "295.00",
-      "status": "0",
-      "screen_attr": "PCX Screen"
-    },
     "PRHN|259271|20261217|GOLD": {
       "venue": "Prasads Multiplex: Hyderabad",
       "venue_code": "PRHN",
@@ -779,10 +759,29 @@
       "price": "295.00",
       "status": "3",
       "screen_attr": "PCX Screen"
+    },
+    "PRHN|259279|20261216|GOLD": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "05:45 PM",
+      "date": "20261216",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "0",
+      "screen_attr": "PCX Screen"
+    },
+    "PRHN|259280|20261216|GOLD": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "08:50 PM",
+      "date": "20261216",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "0",
+      "screen_attr": "PCX Screen"
     }
   },
   "dates": {
-    "20261216": "BOOKABLE",
     "20261217": "AVAILABLE",
     "20261218": "AVAILABLE",
     "20261219": "AVAILABLE",
@@ -792,7 +791,8 @@
     "20261223": "AVAILABLE",
     "20261225": "AVAILABLE",
     "20261226": "AVAILABLE",
-    "20261227": "AVAILABLE"
+    "20261227": "AVAILABLE",
+    "20261216": "BOOKABLE"
   },
   "venues": {
     "PRHN": {
