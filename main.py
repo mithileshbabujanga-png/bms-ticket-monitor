@@ -18,7 +18,6 @@ import os
 import re
 import sys
 import json
-import time
 from html import escape
 from datetime import datetime
 from dataclasses import dataclass, field
@@ -258,9 +257,13 @@ def fetch_bms(event_code, date_code, region_code, region_slug,
         "sec-fetch-user": "?1",
         "upgrade-insecure-requests": "1",
     }
-    # Warmup + API call happen inside the retry loop below. The warmup is
-    # re-run on each attempt to refresh anti-bot cookies, which materially
-    # improves the chance of a full (not partial) response.
+    try:
+        warmup = session.get(page_url, headers=warmup_headers, timeout=15)
+        print(f"  warmup: HTTP {warmup.status_code} "
+              f"({len(session.cookies)} cookies)")
+    except requests.RequestException as e:
+        print(f"  warmup failed: {e}")
+        # Continue anyway — sometimes API works without warmup
 
     # Step 2: API call with warmed session
     api_headers = {
@@ -294,35 +297,15 @@ def fetch_bms(event_code, date_code, region_code, region_slug,
         "memberId": "", "lsId": "", "subCode": "",
         "lat": lat, "lon": lon,
     }
-    # BMS throttles aggressively under anti-bot. Retry warmup + API a few
-    # times so a single run captures all dates instead of a partial snapshot
-    # (partial snapshots leave holes in state that re-fire as 'NEW' alerts on
-    # the next successful run, even with the merge-preserve fix).
-    MAX_ATTEMPTS = 3
-    for attempt in range(1, MAX_ATTEMPTS + 1):
-        try:
-            warmup = session.get(page_url, headers=warmup_headers, timeout=15)
-            print(f"  warmup {attempt}/{MAX_ATTEMPTS}: HTTP {warmup.status_code} "
-                  f"({len(session.cookies)} cookies)")
-        except requests.RequestException as e:
-            print(f"  warmup {attempt}/{MAX_ATTEMPTS} failed: {e}")
-            # Continue anyway — sometimes the API works without warmup
-        try:
-            resp = session.get(API_URL, headers=api_headers,
-                               params=params, timeout=15)
-            if resp.status_code == 200:
-                parsed = resp.json()
-                if parsed:  # non-empty body
-                    return parsed
-                print(f"  attempt {attempt}/{MAX_ATTEMPTS}: HTTP 200 but empty body")
-            else:
-                body_preview = resp.text[:200] if resp.text else "(empty)"
-                print(f"  attempt {attempt}/{MAX_ATTEMPTS}: "
-                      f"HTTP {resp.status_code}: {body_preview}")
-        except requests.RequestException as e:
-            print(f"  attempt {attempt}/{MAX_ATTEMPTS} request failed: {e}")
-        if attempt < MAX_ATTEMPTS:
-            time.sleep(2 * attempt)  # 2s, then 4s backoff
+    try:
+        resp = session.get(API_URL, headers=api_headers,
+                           params=params, timeout=15)
+        if resp.status_code == 200:
+            return resp.json()
+        body_preview = resp.text[:200] if resp.text else "(empty)"
+        print(f"  HTTP {resp.status_code}: {body_preview}")
+    except requests.RequestException as e:
+        print(f"  Request failed: {e}")
     return None
 
 # ──────────────────────────────────────────────────────────────────────
@@ -400,6 +383,20 @@ def parse_shows(data):
                             price=cat.get("curPrice", "0"),
                             status=ca,
                         ))
+                    # Debug mode: dump the raw category JSON for the first
+                    # show, so we can see what additional fields BMS exposes
+                    # (seat counts, etc.) that we're not currently reading.
+                    # Enable with BMS_DEBUG=1 env var.
+                    if os.getenv("BMS_DEBUG", "") and not shows:
+                        print("\n  === BMS_DEBUG: Raw category data ===")
+                        print(f"  Session ID: {sa.get('sessionId', '')}")
+                        print(f"  Showtime title: {st.get('title', '')}")
+                        print(f"  CutOffDateTime: {sa.get('cutOffDateTime', '')}")
+                        print(f"  Showtime additionalData keys: {list(sa.keys())}")
+                        for i, cat in enumerate(sa.get("categories", [])):
+                            print(f"  Category {i} keys: {list(cat.keys())}")
+                            print(f"  Category {i} full: {json.dumps(cat, indent=2)}")
+                        print("  === End BMS_DEBUG ===\n")
                     shows.append(show)
     return shows
 
@@ -545,70 +542,6 @@ def build_state(shows, dates):
     date_state = {d.date_code: d.status for d in dates}
     return {"shows": show_state, "dates": date_state, "venues": venue_state}
 
-def merge_preserved_state(old_state, new_state):
-    """Carry forward dates, shows, and venue info from old_state that are
-    MISSING in new_state.
-
-    BookMyShow's API is flaky under anti-bot throttling: a single run often
-    returns partial data — some date fetches come back as None, and some
-    otherwise-200 responses omit entire venues' showtimes. Without this
-    merge, those missing dates/shows vanish from the saved state, then
-    reappear on the next successful run and re-fire as 'NEW DATE OPENED' /
-    'NEW SHOW' / 'THEATRE UNBLOCKED' — even though nothing actually changed
-    on BMS.
-
-    By carrying forward the last-known-good entry for anything not refreshed
-    this run, the state becomes a stable union over time and only genuinely
-    new dates/shows trigger alerts. A carried-forward show keeps its
-    last-known status, so status-change diffs (e.g. SOLD OUT -> AVAILABLE)
-    are not falsely triggered either.
-
-    Trade-off: a date/show that BMS genuinely removes will linger in state.
-    For a ticket monitor watching a fixed booking window this is acceptable
-    (shows don't get deleted once listed, they only sell out), and it is far
-    less bad than re-alerting on stable data every 5 minutes.
-    """
-    if not old_state:
-        return new_state
-
-    old_shows = old_state.get("shows", {})
-    new_shows = new_state.get("shows", {})
-    old_dates = old_state.get("dates", {})
-    new_dates = new_state.get("dates", {})
-
-    # Carry forward shows not seen this run (preserves last-known status)
-    for key, show in old_shows.items():
-        if key not in new_shows:
-            new_shows[key] = show
-
-    # Carry forward dates not seen this run
-    for dc, status in old_dates.items():
-        if dc not in new_dates:
-            new_dates[dc] = status
-
-    # Rebuild the per-venue aggregate from the MERGED show set so
-    # show_count / has_available reflect the union, not just this run's
-    # (possibly partial) data. Prevents false 'THEATRE UNBLOCKED' alerts
-    # when a venue's shows momentarily drop out of a flaky response.
-    venue_state = {}
-    for s in new_shows.values():
-        vcode = s.get("venue_code", "")
-        if not vcode:
-            continue
-        if vcode not in venue_state:
-            venue_state[vcode] = {
-                "name": s.get("venue", ""),
-                "show_count": 0,
-                "has_available": False,
-            }
-        venue_state[vcode]["show_count"] += 1
-        if s.get("status") != "0":
-            venue_state[vcode]["has_available"] = True
-    new_state["shows"] = new_shows
-    new_state["dates"] = new_dates
-    new_state["venues"] = venue_state
-    return new_state
-
 def detect_changes(old_state, new_state, region_slug=""):
     """Detect changes between old and new state.
 
@@ -711,25 +644,13 @@ def detect_changes(old_state, new_state, region_slug=""):
             venue_shows = [s for s in new_shows.values() if s["venue_code"] == vcode]
             date_for_url = venue_shows[0]["date"] if venue_shows else None
             url = cinema_url(vcode, vinfo["name"], date_for_url, region_slug) if date_for_url else None
-            # Deduplicate showtimes by (time, screen_attr, date) — BMS returns
-            # one entry per category (3D PLATINUM, 3D GOLD, ...) but they're
-            # all the same showtime. Show each unique slot once. Mirrors the
-            # dedup already done in the NEW DATE OPENED block above, so the
-            # listed sample matches the count semantics there.
-            seen_slots = set()
-            unique_shows = []
-            for show in venue_shows:
-                slot_key = (show["time"], show.get("screen_attr", ""), show["date"])
-                if slot_key not in seen_slots:
-                    seen_slots.add(slot_key)
-                    unique_shows.append(show)
-            # List up to 3 unique showtimes
+            # List up to 3 showtimes
             show_lines = []
-            for show in unique_shows[:3]:
+            for show in venue_shows[:3]:
                 screen = f" · {show['screen_attr']}" if show.get("screen_attr") else ""
                 show_lines.append(f"   {show['time']}{screen} · {format_date(show['date'])}")
-            if len(unique_shows) > 3:
-                show_lines.append(f"   ...and {len(unique_shows) - 3} more")
+            if len(venue_shows) > 3:
+                show_lines.append(f"   ...and {len(venue_shows) - 3} more")
             url_line = f"\n   👉 {url}" if url else ""
             shows_block = "\n".join(show_lines) + "\n" if show_lines else ""
             changes.append(
@@ -1297,19 +1218,7 @@ def main():
 
     new_state = build_state(filtered, tracked_dates)
     old_state = load_state()
-    # Treat as baseline if there is NO prior state OR the prior state has no
-    # shows yet (e.g. a reset file written as {} OR {"shows":{},...}). A
-    # truthy-but-empty state dict must still seed silently — otherwise
-    # detect_changes diffs an empty shows/dates/venues set against live data
-    # and fires NEW DATE / THEATRE UNBLOCKED for everything that already
-    # exists on BMS (exactly the false storm seen after a bad reset).
-    is_baseline = not old_state or not old_state.get("shows")
-    # Merge last-known-good state for anything this run's (possibly flaky)
-    # fetch missed, so dates/shows never vanish from state and re-fire as
-    # 'NEW' on the next successful run. Must happen BEFORE detect_changes
-    # so the diff sees the stable union, not the partial snapshot.
-    if not is_baseline:
-        new_state = merge_preserved_state(old_state, new_state)
+    is_baseline = not old_state
     changes = [] if is_baseline else detect_changes(old_state, new_state, region_slug)
     save_state(new_state)
 
