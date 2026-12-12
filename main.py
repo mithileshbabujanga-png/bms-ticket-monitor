@@ -386,17 +386,29 @@ def parse_shows(data):
                     # Debug mode: dump the raw category JSON for the first
                     # show, so we can see what additional fields BMS exposes
                     # (seat counts, etc.) that we're not currently reading.
+                    # Also dumps every unique (venue, screen_attr) combo so
+                    # you can discover the exact format strings to use in
+                    # BMS_FILTER_GROUPS.
                     # Enable with BMS_DEBUG=1 env var.
                     if os.getenv("BMS_DEBUG", "") and not shows:
                         print("\n  === BMS_DEBUG: Raw category data ===")
+                        print(f"  Venue: {vname} (code: {vcode})")
                         print(f"  Session ID: {sa.get('sessionId', '')}")
                         print(f"  Showtime title: {st.get('title', '')}")
+                        print(f"  screenAttr (from st): {st.get('screenAttr', '')!r}")
+                        print(f"  attributes (from sa): {sa.get('attributes', '')!r}")
                         print(f"  CutOffDateTime: {sa.get('cutOffDateTime', '')}")
                         print(f"  Showtime additionalData keys: {list(sa.keys())}")
                         for i, cat in enumerate(sa.get("categories", [])):
                             print(f"  Category {i} keys: {list(cat.keys())}")
                             print(f"  Category {i} full: {json.dumps(cat, indent=2)}")
                         print("  === End BMS_DEBUG ===\n")
+                    # Debug mode: log every (venue, screen_attr) combo so you
+                    # can discover exact format strings for BMS_FILTER_GROUPS.
+                    # This prints for EVERY show (not just the first).
+                    if os.getenv("BMS_DEBUG", ""):
+                        screen_val = st.get("screenAttr", "") or sa.get("attributes", "")
+                        print(f"  [BMS_DEBUG] venue={vname!r} screen_attr={screen_val!r}")
                     shows.append(show)
     return shows
 
@@ -404,9 +416,21 @@ def parse_shows(data):
 # FILTERING
 # ──────────────────────────────────────────────────────────────────────
 def parse_filter_groups(spec):
-    """Parse 'theatre:format,theatre:format,...' into a list of
-    (theatre_substr, format_substr) tuples. Returns empty list if spec
-    is empty or invalid. '*' as format means any format.
+    """Parse 'theatre:format1|format2,theatre:format3,...' into a list of
+    (theatre_substr, [format_substrs]) tuples. Returns empty list if spec
+    is empty or invalid. '*' as a format means any format at that theatre.
+    
+    Examples:
+    'Prasads:PCX,AMB:*,Allu:*' →
+        [('prasads', ['pcx']), ('amb', ['*']), ('allu', ['*'])]
+    
+    'Prasads:PCX|HDR by Barco,Allu:Dolby Cinema,AAA:Luxon LED|Screen-1' →
+        [('prasads', ['pcx', 'hdr by barco']),
+         ('allu', ['dolby cinema']),
+         ('aaa', ['luxon led', 'screen-1'])]
+    
+    A show passes if it matches ANY group. Within a group, the show must
+    match the theatre AND ANY of the format substrings (OR logic).
     """
     if not spec or not spec.strip():
         return []
@@ -420,24 +444,33 @@ def parse_filter_groups(spec):
             t = t.strip()
             f = f.strip()
             if t:
-                groups.append((t.lower(), f.lower() if f else "*"))
+                # Split formats by | and lowercase. Empty → ['*']
+                fmts = [x.strip().lower() for x in f.split("|") if x.strip()]
+                if not fmts:
+                    fmts = ["*"]
+                groups.append((t.lower(), fmts))
         else:
             # No colon — treat as theatre-only filter, any format
-            groups.append((part.lower(), "*"))
+            groups.append((part.lower(), ["*"]))
     return groups
 
-def show_matches_group(show, theatre_substr, format_substr):
+def show_matches_group(show, theatre_substr, format_substrs):
     """Returns True if show's venue_name contains theatre_substr AND
-    (format_substr is '*' OR show's screen_attr/categories contain it)."""
+    (any format_substr is '*' OR show's screen_attr/categories contain
+    ANY of the format_substrs).
+    
+    format_substrs is a list — the show matches if ANY format in the list
+    matches (OR logic within a group).
+    """
     if theatre_substr not in show.venue_name.lower():
         return False
-    if format_substr == "*":
+    if "*" in format_substrs:
         return True
     haystack_parts = [show.screen_attr.lower()]
     for c in show.categories:
         haystack_parts.append(c.name.lower())
     haystack = " | ".join(haystack_parts)
-    return format_substr in haystack
+    return any(f in haystack for f in format_substrs)
 
 def filter_shows(shows, theatre_filter, time_periods, date_codes, format_filter="", filter_groups=None):
     """Apply filters. If filter_groups is non-empty, it takes precedence
@@ -687,10 +720,28 @@ def detect_changes(old_state, new_state, region_slug=""):
                 f"🆕 NEW SHOW: {s['venue']} · {format_date(s['date'])}, {s['time']}{screen} "
                 f"— {s['cat']} Rs.{s['price']}{url_line}".rstrip()
             )
-    # Detect status changes on existing shows — particularly SOLD OUT → available
+    # Detect status changes on existing shows — particularly SOLD OUT → available.
+    # IMPORTANT: BMS's availStatus is a vague classification (0=SOLD OUT,
+    # 1=ALMOST FULL, 2=FILLING FAST, 3=AVAILABLE). Status 1 and 2 often
+    # show when seats aren't actually selectable (scattered singles, front
+    # row only, or buggy state). To avoid false positives, we ONLY alert
+    # when status changes from SOLD OUT (0) → AVAILABLE (3).
+    # Status 1 and 2 changes are tracked in state but don't trigger alerts.
+    # Set BMS_ALERT_ON_ANY_UNBLOCK=1 env var to re-enable alerts for 1/2
+    # (useful if you want to catch every status change, even noisy ones).
+    alert_on_any_unblock = bool(os.getenv("BMS_ALERT_ON_ANY_UNBLOCK", ""))
     for key, new_s in new_shows.items():
         old_s = old_shows.get(key)
-        if old_s and old_s["status"] == "0" and new_s["status"] != "0":
+        if not old_s or old_s["status"] == new_s["status"]:
+            continue
+        was_sold_out = old_s["status"] == "0"
+        now_available = new_s["status"] != "0"
+        # Default: only alert on 0 → 3 (SOLD OUT → AVAILABLE)
+        # With BMS_ALERT_ON_ANY_UNBLOCK=1: alert on 0 → anything
+        should_alert = was_sold_out and (
+            new_s["status"] == "3" or alert_on_any_unblock
+        )
+        if should_alert:
             lbl, ico = AVAIL_STATUS_MAP.get(
                 new_s["status"], ("UNKNOWN", "⚪"))
             url = cinema_url(new_s.get("venue_code", ""), new_s["venue"], new_s["date"], region_slug)
