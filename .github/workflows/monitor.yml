@@ -54,6 +54,9 @@ jobs:
           BMS_FILTER_GROUPS: ${{ vars.BMS_FILTER_GROUPS }}
           BMS_MOVIE_LABEL: ${{ matrix.movie.label }}
           BMS_STATE_FILE: ${{ matrix.movie.state_file }}
+          # Debug mode: set to "1" to dump raw BMS API category data in logs.
+          # Leave empty for normal operation. Disable after debugging.
+          BMS_DEBUG: ${{ vars.BMS_DEBUG }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           # Pushover (optional — for smartwatch vibration + emergency priority)
