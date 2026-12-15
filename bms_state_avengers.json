@@ -1,5 +1,15 @@
 {
   "shows": {
+    "PRHN|259756|20261216|GOLD + 3D GlassL": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "11:55 PM",
+      "date": "20261216",
+      "cat": "GOLD + 3D GlassL",
+      "price": "400.00",
+      "status": "0",
+      "screen_attr": "Infinity Vision 3D/PCX Screen"
+    },
     "PRHN|259273|20261217|GOLD + 3D GlassL": {
       "venue": "Prasads Multiplex: Hyderabad",
       "venue_code": "PRHN",
@@ -160,6 +170,26 @@
       "status": "0",
       "screen_attr": "PCX Screen"
     },
+    "PRHN|259258|20261218|GOLD + 3D GlassL": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "02:15 PM",
+      "date": "20261218",
+      "cat": "GOLD + 3D GlassL",
+      "price": "400.00",
+      "status": "1",
+      "screen_attr": "PCX Screen"
+    },
+    "PRHN|259259|20261218|GOLD + 3D GlassL": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "08:30 PM",
+      "date": "20261218",
+      "cat": "GOLD + 3D GlassL",
+      "price": "400.00",
+      "status": "0",
+      "screen_attr": "PCX Screen"
+    },
     "ALUC|7047|20261218|3D PLATINUM": {
       "venue": "ALLU Cinemas: Kokapet",
       "venue_code": "ALUC",
@@ -197,7 +227,7 @@
       "date": "20261218",
       "cat": "3D GOLD",
       "price": "335.00",
-      "status": "2",
+      "status": "1",
       "screen_attr": "LASER 4K ATMOS"
     },
     "ALUC|8006|20261218|3D PLATINUM": {
@@ -287,7 +317,7 @@
       "date": "20261219",
       "cat": "GOLD + 3D GlassL",
       "price": "400.00",
-      "status": "1",
+      "status": "0",
       "screen_attr": "PCX Screen"
     },
     "ALUC|7048|20261219|3D PLATINUM": {
@@ -307,7 +337,7 @@
       "date": "20261219",
       "cat": "3D GOLD",
       "price": "335.00",
-      "status": "0",
+      "status": "1",
       "screen_attr": "LASER 4K ATMOS"
     },
     "ALUC|8061|20261219|3D PLATINUM": {
@@ -327,7 +357,7 @@
       "date": "20261219",
       "cat": "3D GOLD",
       "price": "335.00",
-      "status": "2",
+      "status": "1",
       "screen_attr": "LASER 4K ATMOS"
     },
     "ALUC|8062|20261219|3D PLATINUM": {
@@ -347,7 +377,7 @@
       "date": "20261219",
       "cat": "3D GOLD",
       "price": "335.00",
-      "status": "2",
+      "status": "1",
       "screen_attr": "LASER 4K ATMOS"
     },
     "ALUC|8063|20261219|3D PLATINUM": {
@@ -457,7 +487,7 @@
       "date": "20261220",
       "cat": "3D GOLD",
       "price": "335.00",
-      "status": "2",
+      "status": "1",
       "screen_attr": "LASER 4K ATMOS"
     },
     "ALUC|8066|20261220|3D PLATINUM": {
@@ -477,7 +507,7 @@
       "date": "20261220",
       "cat": "3D GOLD",
       "price": "335.00",
-      "status": "2",
+      "status": "1",
       "screen_attr": "LASER 4K ATMOS"
     },
     "ALUC|8067|20261220|3D PLATINUM": {
@@ -530,6 +560,26 @@
       "status": "1",
       "screen_attr": "PCX Screen"
     },
+    "PRHN|259643|20261221|GOLD + 3D GlassL": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "02:15 PM",
+      "date": "20261221",
+      "cat": "GOLD + 3D GlassL",
+      "price": "400.00",
+      "status": "2",
+      "screen_attr": "PCX Screen"
+    },
+    "PRHN|259645|20261221|GOLD + 3D GlassL": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "08:30 PM",
+      "date": "20261221",
+      "cat": "GOLD + 3D GlassL",
+      "price": "400.00",
+      "status": "2",
+      "screen_attr": "PCX Screen"
+    },
     "ALUC|7521|20261221|3D PLATINUM": {
       "venue": "ALLU Cinemas: Kokapet",
       "venue_code": "ALUC",
@@ -550,6 +600,86 @@
       "status": "1",
       "screen_attr": "LASER 4K ATMOS"
     },
+    "ALUC|8090|20261221|3D PLATINUM": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "01:20 PM",
+      "date": "20261221",
+      "cat": "3D PLATINUM",
+      "price": "390.00",
+      "status": "0",
+      "screen_attr": "LASER 4K ATMOS"
+    },
+    "ALUC|8090|20261221|3D GOLD": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "01:20 PM",
+      "date": "20261221",
+      "cat": "3D GOLD",
+      "price": "335.00",
+      "status": "3",
+      "screen_attr": "LASER 4K ATMOS"
+    },
+    "ALUC|8091|20261221|3D PLATINUM": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "04:35 PM",
+      "date": "20261221",
+      "cat": "3D PLATINUM",
+      "price": "390.00",
+      "status": "0",
+      "screen_attr": "LASER 4K ATMOS"
+    },
+    "ALUC|8091|20261221|3D GOLD": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "04:35 PM",
+      "date": "20261221",
+      "cat": "3D GOLD",
+      "price": "335.00",
+      "status": "3",
+      "screen_attr": "LASER 4K ATMOS"
+    },
+    "ALUC|8092|20261221|3D PLATINUM": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "07:45 PM",
+      "date": "20261221",
+      "cat": "3D PLATINUM",
+      "price": "390.00",
+      "status": "0",
+      "screen_attr": "LASER 4K ATMOS"
+    },
+    "ALUC|8092|20261221|3D GOLD": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "07:45 PM",
+      "date": "20261221",
+      "cat": "3D GOLD",
+      "price": "335.00",
+      "status": "2",
+      "screen_attr": "LASER 4K ATMOS"
+    },
+    "ALUC|8093|20261221|3D PLATINUM": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "11:00 PM",
+      "date": "20261221",
+      "cat": "3D PLATINUM",
+      "price": "390.00",
+      "status": "0",
+      "screen_attr": "LASER 4K ATMOS"
+    },
+    "ALUC|8093|20261221|3D GOLD": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "11:00 PM",
+      "date": "20261221",
+      "cat": "3D GOLD",
+      "price": "335.00",
+      "status": "2",
+      "screen_attr": "LASER 4K ATMOS"
+    },
     "PRHN|259647|20261222|GOLD + 3D GlassL": {
       "venue": "Prasads Multiplex: Hyderabad",
       "venue_code": "PRHN",
@@ -558,6 +688,26 @@
       "cat": "GOLD + 3D GlassL",
       "price": "400.00",
       "status": "1",
+      "screen_attr": "PCX Screen"
+    },
+    "PRHN|259649|20261222|GOLD + 3D GlassL": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "02:15 PM",
+      "date": "20261222",
+      "cat": "GOLD + 3D GlassL",
+      "price": "400.00",
+      "status": "2",
+      "screen_attr": "PCX Screen"
+    },
+    "PRHN|259651|20261222|GOLD + 3D GlassL": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "08:30 PM",
+      "date": "20261222",
+      "cat": "GOLD + 3D GlassL",
+      "price": "400.00",
+      "status": "2",
       "screen_attr": "PCX Screen"
     },
     "ALUC|7522|20261222|3D PLATINUM": {
@@ -580,6 +730,86 @@
       "status": "1",
       "screen_attr": "LASER 4K ATMOS"
     },
+    "ALUC|8103|20261222|3D PLATINUM": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "01:20 PM",
+      "date": "20261222",
+      "cat": "3D PLATINUM",
+      "price": "390.00",
+      "status": "0",
+      "screen_attr": "LASER 4K ATMOS"
+    },
+    "ALUC|8103|20261222|3D GOLD": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "01:20 PM",
+      "date": "20261222",
+      "cat": "3D GOLD",
+      "price": "335.00",
+      "status": "3",
+      "screen_attr": "LASER 4K ATMOS"
+    },
+    "ALUC|8104|20261222|3D PLATINUM": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "04:35 PM",
+      "date": "20261222",
+      "cat": "3D PLATINUM",
+      "price": "390.00",
+      "status": "0",
+      "screen_attr": "LASER 4K ATMOS"
+    },
+    "ALUC|8104|20261222|3D GOLD": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "04:35 PM",
+      "date": "20261222",
+      "cat": "3D GOLD",
+      "price": "335.00",
+      "status": "3",
+      "screen_attr": "LASER 4K ATMOS"
+    },
+    "ALUC|8105|20261222|3D PLATINUM": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "07:45 PM",
+      "date": "20261222",
+      "cat": "3D PLATINUM",
+      "price": "390.00",
+      "status": "0",
+      "screen_attr": "LASER 4K ATMOS"
+    },
+    "ALUC|8105|20261222|3D GOLD": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "07:45 PM",
+      "date": "20261222",
+      "cat": "3D GOLD",
+      "price": "335.00",
+      "status": "3",
+      "screen_attr": "LASER 4K ATMOS"
+    },
+    "ALUC|8106|20261222|3D PLATINUM": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "11:00 PM",
+      "date": "20261222",
+      "cat": "3D PLATINUM",
+      "price": "390.00",
+      "status": "0",
+      "screen_attr": "LASER 4K ATMOS"
+    },
+    "ALUC|8106|20261222|3D GOLD": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "11:00 PM",
+      "date": "20261222",
+      "cat": "3D GOLD",
+      "price": "335.00",
+      "status": "3",
+      "screen_attr": "LASER 4K ATMOS"
+    },
     "PRHN|259653|20261223|GOLD + 3D GlassL": {
       "venue": "Prasads Multiplex: Hyderabad",
       "venue_code": "PRHN",
@@ -588,6 +818,16 @@
       "cat": "GOLD + 3D GlassL",
       "price": "400.00",
       "status": "1",
+      "screen_attr": "PCX Screen"
+    },
+    "PRHN|259655|20261223|GOLD + 3D GlassL": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "02:15 PM",
+      "date": "20261223",
+      "cat": "GOLD + 3D GlassL",
+      "price": "400.00",
+      "status": "2",
       "screen_attr": "PCX Screen"
     },
     "ALUC|7523|20261223|3D PLATINUM": {
@@ -609,10 +849,91 @@
       "price": "335.00",
       "status": "1",
       "screen_attr": "LASER 4K ATMOS"
+    },
+    "ALUC|8107|20261223|3D PLATINUM": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "01:20 PM",
+      "date": "20261223",
+      "cat": "3D PLATINUM",
+      "price": "390.00",
+      "status": "0",
+      "screen_attr": "LASER 4K ATMOS"
+    },
+    "ALUC|8107|20261223|3D GOLD": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "01:20 PM",
+      "date": "20261223",
+      "cat": "3D GOLD",
+      "price": "335.00",
+      "status": "3",
+      "screen_attr": "LASER 4K ATMOS"
+    },
+    "ALUC|8108|20261223|3D PLATINUM": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "04:35 PM",
+      "date": "20261223",
+      "cat": "3D PLATINUM",
+      "price": "390.00",
+      "status": "0",
+      "screen_attr": "LASER 4K ATMOS"
+    },
+    "ALUC|8108|20261223|3D GOLD": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "04:35 PM",
+      "date": "20261223",
+      "cat": "3D GOLD",
+      "price": "335.00",
+      "status": "3",
+      "screen_attr": "LASER 4K ATMOS"
+    },
+    "ALUC|8109|20261223|3D PLATINUM": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "07:45 PM",
+      "date": "20261223",
+      "cat": "3D PLATINUM",
+      "price": "390.00",
+      "status": "0",
+      "screen_attr": "LASER 4K ATMOS"
+    },
+    "ALUC|8109|20261223|3D GOLD": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "07:45 PM",
+      "date": "20261223",
+      "cat": "3D GOLD",
+      "price": "335.00",
+      "status": "3",
+      "screen_attr": "LASER 4K ATMOS"
+    },
+    "ALUC|8110|20261223|3D PLATINUM": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "11:00 PM",
+      "date": "20261223",
+      "cat": "3D PLATINUM",
+      "price": "390.00",
+      "status": "0",
+      "screen_attr": "LASER 4K ATMOS"
+    },
+    "ALUC|8110|20261223|3D GOLD": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "11:00 PM",
+      "date": "20261223",
+      "cat": "3D GOLD",
+      "price": "335.00",
+      "status": "3",
+      "screen_attr": "LASER 4K ATMOS"
     }
   },
   "dates": {
-    "20261217": "BOOKABLE",
+    "20261216": "BOOKABLE",
+    "20261217": "AVAILABLE",
     "20261218": "AVAILABLE",
     "20261219": "AVAILABLE",
     "20261220": "AVAILABLE",
@@ -623,12 +944,12 @@
   "venues": {
     "PRHN": {
       "name": "Prasads Multiplex: Hyderabad",
-      "show_count": 15,
+      "show_count": 23,
       "has_available": true
     },
     "ALUC": {
       "name": "ALLU Cinemas: Kokapet",
-      "show_count": 23,
+      "show_count": 35,
       "has_available": true
     }
   }
