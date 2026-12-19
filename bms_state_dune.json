@@ -1,35 +1,5 @@
 {
   "shows": {
-    "PRHN|259429|20261219|GOLD": {
-      "venue": "Prasads Multiplex: Hyderabad",
-      "venue_code": "PRHN",
-      "time": "11:35 PM",
-      "date": "20261219",
-      "cat": "GOLD",
-      "price": "295.00",
-      "status": "1",
-      "screen_attr": "PCX Screen"
-    },
-    "PVUM|31876|20261219|RECLINER": {
-      "venue": "PVR: Musarambagh, Hyderabad",
-      "venue_code": "PVUM",
-      "time": "10:45 PM",
-      "date": "20261219",
-      "cat": "RECLINER",
-      "price": "354.00",
-      "status": "0",
-      "screen_attr": ""
-    },
-    "PVUM|31876|20261219|CLASSIC": {
-      "venue": "PVR: Musarambagh, Hyderabad",
-      "venue_code": "PVUM",
-      "time": "10:45 PM",
-      "date": "20261219",
-      "cat": "CLASSIC",
-      "price": "295.00",
-      "status": "3",
-      "screen_attr": ""
-    },
     "AMBH|122921|20261220|PLATINUM": {
       "venue": "AMB Cinemas: Gachibowli",
       "venue_code": "AMBH",
@@ -290,6 +260,486 @@
       "status": "3",
       "screen_attr": ""
     },
+    "AMBH|124182|20261221|PLATINUM": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "10:15 AM",
+      "date": "20261221",
+      "cat": "PLATINUM",
+      "price": "350.00",
+      "status": "0",
+      "screen_attr": "BARCO FLAGSHIP  DOLBY ATMOS"
+    },
+    "AMBH|124182|20261221|GOLD": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "10:15 AM",
+      "date": "20261221",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": "BARCO FLAGSHIP  DOLBY ATMOS"
+    },
+    "AMBH|124182|20261221|LOUNGERS": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "10:15 AM",
+      "date": "20261221",
+      "cat": "LOUNGERS",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": "BARCO FLAGSHIP  DOLBY ATMOS"
+    },
+    "AMBH|124183|20261221|PLATINUM": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "01:30 PM",
+      "date": "20261221",
+      "cat": "PLATINUM",
+      "price": "350.00",
+      "status": "0",
+      "screen_attr": "BARCO FLAGSHIP  DOLBY ATMOS"
+    },
+    "AMBH|124183|20261221|GOLD": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "01:30 PM",
+      "date": "20261221",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": "BARCO FLAGSHIP  DOLBY ATMOS"
+    },
+    "AMBH|124183|20261221|LOUNGERS": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "01:30 PM",
+      "date": "20261221",
+      "cat": "LOUNGERS",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": "BARCO FLAGSHIP  DOLBY ATMOS"
+    },
+    "AMBH|124185|20261221|PLATINUM": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "07:45 PM",
+      "date": "20261221",
+      "cat": "PLATINUM",
+      "price": "350.00",
+      "status": "0",
+      "screen_attr": "BARCO FLAGSHIP  DOLBY ATMOS"
+    },
+    "AMBH|124185|20261221|GOLD": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "07:45 PM",
+      "date": "20261221",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "2",
+      "screen_attr": "BARCO FLAGSHIP  DOLBY ATMOS"
+    },
+    "AMBH|124185|20261221|LOUNGERS": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "07:45 PM",
+      "date": "20261221",
+      "cat": "LOUNGERS",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": "BARCO FLAGSHIP  DOLBY ATMOS"
+    },
+    "PRHN|259642|20261221|GOLD": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "11:05 AM",
+      "date": "20261221",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "1",
+      "screen_attr": "PCX Screen"
+    },
+    "PRHN|259644|20261221|GOLD": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "05:20 PM",
+      "date": "20261221",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "2",
+      "screen_attr": "PCX Screen"
+    },
+    "PRHN|259646|20261221|GOLD": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "11:35 PM",
+      "date": "20261221",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "2",
+      "screen_attr": "PCX Screen"
+    },
+    "ALUC|8097|20261221|PLATINUM": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "07:30 PM",
+      "date": "20261221",
+      "cat": "PLATINUM",
+      "price": "350.00",
+      "status": "0",
+      "screen_attr": "LASER 4K ATMOS"
+    },
+    "ALUC|8097|20261221|GOLD": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "07:30 PM",
+      "date": "20261221",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": "LASER 4K ATMOS"
+    },
+    "PVUM|32142|20261221|RECLINER": {
+      "venue": "PVR: Musarambagh, Hyderabad",
+      "venue_code": "PVUM",
+      "time": "10:05 AM",
+      "date": "20261221",
+      "cat": "RECLINER",
+      "price": "354.00",
+      "status": "3",
+      "screen_attr": ""
+    },
+    "PVUM|32142|20261221|CLASSIC": {
+      "venue": "PVR: Musarambagh, Hyderabad",
+      "venue_code": "PVUM",
+      "time": "10:05 AM",
+      "date": "20261221",
+      "cat": "CLASSIC",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": ""
+    },
+    "PVUM|32143|20261221|RECLINER": {
+      "venue": "PVR: Musarambagh, Hyderabad",
+      "venue_code": "PVUM",
+      "time": "01:15 PM",
+      "date": "20261221",
+      "cat": "RECLINER",
+      "price": "354.00",
+      "status": "3",
+      "screen_attr": ""
+    },
+    "PVUM|32143|20261221|CLASSIC": {
+      "venue": "PVR: Musarambagh, Hyderabad",
+      "venue_code": "PVUM",
+      "time": "01:15 PM",
+      "date": "20261221",
+      "cat": "CLASSIC",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": ""
+    },
+    "PVUM|32144|20261221|RECLINER": {
+      "venue": "PVR: Musarambagh, Hyderabad",
+      "venue_code": "PVUM",
+      "time": "04:25 PM",
+      "date": "20261221",
+      "cat": "RECLINER",
+      "price": "354.00",
+      "status": "3",
+      "screen_attr": ""
+    },
+    "PVUM|32144|20261221|CLASSIC": {
+      "venue": "PVR: Musarambagh, Hyderabad",
+      "venue_code": "PVUM",
+      "time": "04:25 PM",
+      "date": "20261221",
+      "cat": "CLASSIC",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": ""
+    },
+    "PVUM|32145|20261221|RECLINER": {
+      "venue": "PVR: Musarambagh, Hyderabad",
+      "venue_code": "PVUM",
+      "time": "07:35 PM",
+      "date": "20261221",
+      "cat": "RECLINER",
+      "price": "354.00",
+      "status": "3",
+      "screen_attr": ""
+    },
+    "PVUM|32145|20261221|CLASSIC": {
+      "venue": "PVR: Musarambagh, Hyderabad",
+      "venue_code": "PVUM",
+      "time": "07:35 PM",
+      "date": "20261221",
+      "cat": "CLASSIC",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": ""
+    },
+    "PVUM|32146|20261221|RECLINER": {
+      "venue": "PVR: Musarambagh, Hyderabad",
+      "venue_code": "PVUM",
+      "time": "10:45 PM",
+      "date": "20261221",
+      "cat": "RECLINER",
+      "price": "354.00",
+      "status": "3",
+      "screen_attr": ""
+    },
+    "PVUM|32146|20261221|CLASSIC": {
+      "venue": "PVR: Musarambagh, Hyderabad",
+      "venue_code": "PVUM",
+      "time": "10:45 PM",
+      "date": "20261221",
+      "cat": "CLASSIC",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": ""
+    },
+    "AMBH|124291|20261222|PLATINUM": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "10:20 AM",
+      "date": "20261222",
+      "cat": "PLATINUM",
+      "price": "350.00",
+      "status": "0",
+      "screen_attr": "BARCO FLAGSHIP  DOLBY ATMOS"
+    },
+    "AMBH|124291|20261222|GOLD": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "10:20 AM",
+      "date": "20261222",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": "BARCO FLAGSHIP  DOLBY ATMOS"
+    },
+    "AMBH|124291|20261222|LOUNGERS": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "10:20 AM",
+      "date": "20261222",
+      "cat": "LOUNGERS",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": "BARCO FLAGSHIP  DOLBY ATMOS"
+    },
+    "AMBH|124292|20261222|PLATINUM": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "01:25 PM",
+      "date": "20261222",
+      "cat": "PLATINUM",
+      "price": "350.00",
+      "status": "0",
+      "screen_attr": "BARCO FLAGSHIP  DOLBY ATMOS"
+    },
+    "AMBH|124292|20261222|GOLD": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "01:25 PM",
+      "date": "20261222",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": "BARCO FLAGSHIP  DOLBY ATMOS"
+    },
+    "AMBH|124292|20261222|LOUNGERS": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "01:25 PM",
+      "date": "20261222",
+      "cat": "LOUNGERS",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": "BARCO FLAGSHIP  DOLBY ATMOS"
+    },
+    "AMBH|124294|20261222|PLATINUM": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "07:35 PM",
+      "date": "20261222",
+      "cat": "PLATINUM",
+      "price": "350.00",
+      "status": "0",
+      "screen_attr": "BARCO FLAGSHIP  DOLBY ATMOS"
+    },
+    "AMBH|124294|20261222|GOLD": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "07:35 PM",
+      "date": "20261222",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": "BARCO FLAGSHIP  DOLBY ATMOS"
+    },
+    "AMBH|124294|20261222|LOUNGERS": {
+      "venue": "AMB Cinemas: Gachibowli",
+      "venue_code": "AMBH",
+      "time": "07:35 PM",
+      "date": "20261222",
+      "cat": "LOUNGERS",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": "BARCO FLAGSHIP  DOLBY ATMOS"
+    },
+    "PRHN|259648|20261222|GOLD": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "11:05 AM",
+      "date": "20261222",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "1",
+      "screen_attr": "PCX Screen"
+    },
+    "PRHN|259650|20261222|GOLD": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "05:20 PM",
+      "date": "20261222",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "2",
+      "screen_attr": "PCX Screen"
+    },
+    "PRHN|259652|20261222|GOLD": {
+      "venue": "Prasads Multiplex: Hyderabad",
+      "venue_code": "PRHN",
+      "time": "11:35 PM",
+      "date": "20261222",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "2",
+      "screen_attr": "PCX Screen"
+    },
+    "ALUC|8101|20261222|PLATINUM": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "07:30 PM",
+      "date": "20261222",
+      "cat": "PLATINUM",
+      "price": "350.00",
+      "status": "0",
+      "screen_attr": "LASER 4K ATMOS"
+    },
+    "ALUC|8101|20261222|GOLD": {
+      "venue": "ALLU Cinemas: Kokapet",
+      "venue_code": "ALUC",
+      "time": "07:30 PM",
+      "date": "20261222",
+      "cat": "GOLD",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": "LASER 4K ATMOS"
+    },
+    "PVUM|32147|20261222|RECLINER": {
+      "venue": "PVR: Musarambagh, Hyderabad",
+      "venue_code": "PVUM",
+      "time": "10:05 AM",
+      "date": "20261222",
+      "cat": "RECLINER",
+      "price": "354.00",
+      "status": "3",
+      "screen_attr": ""
+    },
+    "PVUM|32147|20261222|CLASSIC": {
+      "venue": "PVR: Musarambagh, Hyderabad",
+      "venue_code": "PVUM",
+      "time": "10:05 AM",
+      "date": "20261222",
+      "cat": "CLASSIC",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": ""
+    },
+    "PVUM|32148|20261222|RECLINER": {
+      "venue": "PVR: Musarambagh, Hyderabad",
+      "venue_code": "PVUM",
+      "time": "01:15 PM",
+      "date": "20261222",
+      "cat": "RECLINER",
+      "price": "354.00",
+      "status": "3",
+      "screen_attr": ""
+    },
+    "PVUM|32148|20261222|CLASSIC": {
+      "venue": "PVR: Musarambagh, Hyderabad",
+      "venue_code": "PVUM",
+      "time": "01:15 PM",
+      "date": "20261222",
+      "cat": "CLASSIC",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": ""
+    },
+    "PVUM|32149|20261222|RECLINER": {
+      "venue": "PVR: Musarambagh, Hyderabad",
+      "venue_code": "PVUM",
+      "time": "04:25 PM",
+      "date": "20261222",
+      "cat": "RECLINER",
+      "price": "354.00",
+      "status": "3",
+      "screen_attr": ""
+    },
+    "PVUM|32149|20261222|CLASSIC": {
+      "venue": "PVR: Musarambagh, Hyderabad",
+      "venue_code": "PVUM",
+      "time": "04:25 PM",
+      "date": "20261222",
+      "cat": "CLASSIC",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": ""
+    },
+    "PVUM|32150|20261222|RECLINER": {
+      "venue": "PVR: Musarambagh, Hyderabad",
+      "venue_code": "PVUM",
+      "time": "07:35 PM",
+      "date": "20261222",
+      "cat": "RECLINER",
+      "price": "354.00",
+      "status": "3",
+      "screen_attr": ""
+    },
+    "PVUM|32150|20261222|CLASSIC": {
+      "venue": "PVR: Musarambagh, Hyderabad",
+      "venue_code": "PVUM",
+      "time": "07:35 PM",
+      "date": "20261222",
+      "cat": "CLASSIC",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": ""
+    },
+    "PVUM|32151|20261222|RECLINER": {
+      "venue": "PVR: Musarambagh, Hyderabad",
+      "venue_code": "PVUM",
+      "time": "10:45 PM",
+      "date": "20261222",
+      "cat": "RECLINER",
+      "price": "354.00",
+      "status": "3",
+      "screen_attr": ""
+    },
+    "PVUM|32151|20261222|CLASSIC": {
+      "venue": "PVR: Musarambagh, Hyderabad",
+      "venue_code": "PVUM",
+      "time": "10:45 PM",
+      "date": "20261222",
+      "cat": "CLASSIC",
+      "price": "295.00",
+      "status": "3",
+      "screen_attr": ""
+    },
     "AMBH|124328|20261223|PLATINUM": {
       "venue": "AMB Cinemas: Gachibowli",
       "venue_code": "AMBH",
@@ -492,29 +942,30 @@
     }
   },
   "dates": {
-    "20261219": "BOOKABLE",
-    "20261220": "AVAILABLE",
+    "20261220": "BOOKABLE",
+    "20261221": "AVAILABLE",
+    "20261222": "AVAILABLE",
     "20261223": "AVAILABLE"
   },
   "venues": {
-    "PRHN": {
-      "name": "Prasads Multiplex: Hyderabad",
-      "show_count": 7,
-      "has_available": true
-    },
-    "PVUM": {
-      "name": "PVR: Musarambagh, Hyderabad",
-      "show_count": 12,
-      "has_available": true
-    },
     "AMBH": {
       "name": "AMB Cinemas: Gachibowli",
-      "show_count": 5,
+      "show_count": 17,
+      "has_available": true
+    },
+    "PRHN": {
+      "name": "Prasads Multiplex: Hyderabad",
+      "show_count": 17,
       "has_available": true
     },
     "ALUC": {
       "name": "ALLU Cinemas: Kokapet",
-      "show_count": 3,
+      "show_count": 9,
+      "has_available": true
+    },
+    "PVUM": {
+      "name": "PVR: Musarambagh, Hyderabad",
+      "show_count": 30,
       "has_available": true
     }
   }
