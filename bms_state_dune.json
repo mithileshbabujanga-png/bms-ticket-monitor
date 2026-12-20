@@ -950,22 +950,22 @@
   "venues": {
     "AMBH": {
       "name": "AMB Cinemas: Gachibowli",
-      "show_count": 17,
+      "show_count": 14,
       "has_available": true
     },
     "PRHN": {
       "name": "Prasads Multiplex: Hyderabad",
-      "show_count": 17,
+      "show_count": 14,
       "has_available": true
     },
     "ALUC": {
       "name": "ALLU Cinemas: Kokapet",
-      "show_count": 9,
+      "show_count": 7,
       "has_available": true
     },
     "PVUM": {
       "name": "PVR: Musarambagh, Hyderabad",
-      "show_count": 30,
+      "show_count": 25,
       "has_available": true
     }
   }
